@@ -1,0 +1,983 @@
+{
+  "captured": "2026-12-11",
+  "sources": [
+    {
+      "id": "site",
+      "url": "https://www.chezchiro.com/",
+      "scope": "Online / delivery menu (data from logiciel.chezchiro.com), read in the browser on 11 Dec 2026",
+      "items": 30
+    },
+    {
+      "id": "livret",
+      "url": "https://www.tiktok.com/@restauchezchiro/video/7717655004986871047",
+      "scope": "Printed dine-in booklet 'Menu spécial ouverture' at the new restaurant, filmed on 10 Dec 2026"
+    }
+  ],
+  "notes": [
+    "Prices are FCFA. Multi-level prices are portion tiers the site never explains: confirm with the owner.",
+    "status: unchanged = same name, price and description as the 19 Oct 2026 capture (research/archive-2026-10/data/menu.json); new = not in that capture; price_changed = prices differ.",
+    "price_display follows CLAUDE.md: 'à partir de <lowest> FCFA' for several prices, 'X FCFA' for one price. Never 'dès'.",
+    "price_gap: true where the site prints '..' or '...' inside the price list.",
+    "Two menus now exist: the online/delivery menu (site) and a much larger dine-in booklet. They overlap little and disagree on at least two prices (poulet bicyclette complet, choukouya)."
+  ],
+  "categories": [
+    {
+      "id": "repas",
+      "label": "Repas",
+      "source": "site",
+      "items": [
+        {
+          "name": "Bouillie : Tapioriz au lait",
+          "price_raw": "FCFA1500/2000/2500/3000/5000",
+          "prices_fcfa": [
+            1500,
+            2000,
+            2500,
+            3000,
+            5000
+          ],
+          "price_gap": false,
+          "description": "Avec arachide",
+          "image_source": "https://logiciel.chezchiro.com/plats/1014275504.jpg",
+          "status": "unchanged",
+          "october": {
+            "name": "Bouillie : Tapioriz au lait",
+            "price_raw": "FCFA1500/2000/2500/3000/5000"
+          },
+          "flags": [],
+          "price_display": "à partir de 1 500 FCFA"
+        },
+        {
+          "name": "Entrée+résistant (Hors d'œuvre + Riz au gras)",
+          "price_raw": "FCFA4500/5000/6000/7000/8000",
+          "prices_fcfa": [
+            4500,
+            5000,
+            6000,
+            7000,
+            8000
+          ],
+          "price_gap": false,
+          "description": "Avec mouton ou lapin ou aileron ou poisson ou poulet bicyclette braisé",
+          "image_source": "https://logiciel.chezchiro.com/plats/5642227.jpg",
+          "status": "unchanged",
+          "october": {
+            "name": "Entrée+résistant (Hors d'œuvre + Riz au gras)",
+            "price_raw": "FCFA4500/5000/6000/7000/8000"
+          },
+          "flags": [],
+          "price_display": "à partir de 4 500 FCFA"
+        },
+        {
+          "name": "Jus d'ananas, Bissap, gingembre ou tamarin",
+          "price_raw": "FCFA500",
+          "prices_fcfa": [
+            500
+          ],
+          "price_gap": false,
+          "description": "Jus de fruit naturel",
+          "image_source": "https://logiciel.chezchiro.com/plats/4950024.jpg",
+          "status": "unchanged",
+          "october": {
+            "name": "Jus d'ananas, Bissap, gingembre ou tamarin",
+            "price_raw": "FCFA500"
+          },
+          "flags": [],
+          "price_display": "500 FCFA"
+        },
+        {
+          "name": "Yaourt ou Dèguè mil ou Dèguè couscous",
+          "price_raw": "FCFA600",
+          "prices_fcfa": [
+            600
+          ],
+          "price_gap": false,
+          "description": "Produit laitier",
+          "image_source": "https://logiciel.chezchiro.com/plats/13128.jpg",
+          "status": "unchanged",
+          "october": {
+            "name": "Yaourt ou Dèguè mil ou Dèguè couscous",
+            "price_raw": "FCFA600"
+          },
+          "flags": [],
+          "price_display": "600 FCFA"
+        },
+        {
+          "name": "Pack Banger",
+          "price_raw": "FCFA12000",
+          "prices_fcfa": [
+            12000
+          ],
+          "price_gap": false,
+          "description": "Riz+(hors d'œuvre ou frite)+(poulet braisé ou lapin braisé)+ Wassa wassa avec deux ailerons+ chawarma + un jus de fruits naturel+ un yaourt où deguè + un sac Cadeau",
+          "image_source": "https://logiciel.chezchiro.com/plats/4514840.jpg",
+          "status": "unchanged",
+          "october": {
+            "name": "Pack Banger",
+            "price_raw": "FCFA12000"
+          },
+          "flags": [],
+          "price_display": "12 000 FCFA"
+        },
+        {
+          "name": "Cassoulet avec pain ou gari",
+          "price_raw": "FCFA3000/3500/../5000/6000",
+          "prices_fcfa": [
+            3000,
+            3500,
+            5000,
+            6000
+          ],
+          "price_gap": true,
+          "description": "Contient viande de boeuf en de petits morceaux et saucisses",
+          "image_source": "https://logiciel.chezchiro.com/plats/176302.jpg",
+          "status": "unchanged",
+          "october": {
+            "name": "Cassoulet avec pain ou gari",
+            "price_raw": "FCFA3000/3500/../5000/6000"
+          },
+          "flags": [
+            "The site shows '..' in the price list: a tier is missing (probably 4 000)."
+          ],
+          "price_display": "à partir de 3 000 FCFA"
+        },
+        {
+          "name": "Spécial Pack de 10000f",
+          "price_raw": "FCFA10000f",
+          "prices_fcfa": [
+            10000
+          ],
+          "price_gap": false,
+          "description": "C'est composé d'un plat d'igname pilée avec sauce arachides/sauce graine/sauce tchiao mouton fromage + Riz aloco Aileron/poulet bicyclette/lapin/mouton + Chawarma croustillant + un ananas+ un sac Cadeau",
+          "image_source": "https://logiciel.chezchiro.com/plats/Screenshot_2025-08-13-18-42-35-541_com.whatsapp.jpg",
+          "status": "new",
+          "flags": [
+            "Not in the October capture. Image is a WhatsApp screenshot dated 13 Aug 2025: a past promo? Confirm it is still sold."
+          ],
+          "price_display": "10 000 FCFA"
+        },
+        {
+          "name": "Sauce Gbota Royal (la tête de mouton)",
+          "price_raw": "FCFA5000/9000",
+          "prices_fcfa": [
+            5000,
+            9000
+          ],
+          "price_gap": false,
+          "description": "Avec Akassa ou Piron",
+          "image_source": "https://logiciel.chezchiro.com/plats/1011071702.jpg",
+          "status": "unchanged",
+          "october": {
+            "name": "Sauce Gbota Royal (la tête de mouton)",
+            "price_raw": "FCFA5000/9000"
+          },
+          "flags": [],
+          "price_display": "à partir de 5 000 FCFA"
+        },
+        {
+          "name": "Sauce assrokouin bien garnie",
+          "price_raw": "FCFA3000/3500/4000/5000/6000",
+          "prices_fcfa": [
+            3000,
+            3500,
+            4000,
+            5000,
+            6000
+          ],
+          "price_gap": false,
+          "description": "Avec telibô ou Agbeli",
+          "image_source": "https://logiciel.chezchiro.com/plats/IMG-20240916-WA0001(14).jpg",
+          "status": "unchanged",
+          "october": {
+            "name": "Sauce assrokouin bien garnie",
+            "price_raw": "FCFA3000/3500/4000/5000/6000"
+          },
+          "flags": [],
+          "price_display": "à partir de 3 000 FCFA"
+        },
+        {
+          "name": "Foutou Banane",
+          "price_raw": "FCFA3000/3500/.../5000/6000",
+          "prices_fcfa": [
+            3000,
+            3500,
+            5000,
+            6000
+          ],
+          "price_gap": true,
+          "description": "Avec sauce tchayo ou sauce graine ou sauce arachide y compris Perdrix fromage ou lapin de brousse fromage ou Agouti fromage NB: Les plats avec lapin de brousse fromage, perdrix fromage sont à partir de 5000F et Agouti fromage 7000F",
+          "image_source": "https://logiciel.chezchiro.com/plats/IMG-20241106-WA0001(5).jpg",
+          "status": "new",
+          "flags": [
+            "Not in the October capture.",
+            "The site shows '...' in the price list: a tier is missing (probably 4 000)."
+          ],
+          "price_display": "à partir de 3 000 FCFA"
+        },
+        {
+          "name": "Choukouya de mouton",
+          "price_raw": "FCFA3000/3500/4000/5000/6000",
+          "prices_fcfa": [
+            3000,
+            3500,
+            4000,
+            5000,
+            6000
+          ],
+          "price_gap": false,
+          "description": "Avec frite alloco ou akassa ou piron ou attieke ou riz",
+          "image_source": "https://logiciel.chezchiro.com/plats/IMG-20241103-WA0015(2).jpg",
+          "status": "new",
+          "flags": [
+            "Not in the October capture.",
+            "Dine-in booklet lists 'Choukouya de mouton chez Chiro' at 7 000 FCFA (single price): delivery and dine-in prices differ, confirm."
+          ],
+          "price_display": "à partir de 3 000 FCFA"
+        },
+        {
+          "name": "Telibo avec sauce mouton",
+          "price_raw": "FCFA3000/3500/4000/5000/6000",
+          "prices_fcfa": [
+            3000,
+            3500,
+            4000,
+            5000,
+            6000
+          ],
+          "price_gap": false,
+          "description": "avec telibo ou Akassa",
+          "image_source": "https://logiciel.chezchiro.com/plats/IMG-20240703-WA0001(1).jpg",
+          "status": "unchanged",
+          "october": {
+            "name": "Telibo avec sauce mouton",
+            "price_raw": "FCFA3000/3500/4000/5000/6000"
+          },
+          "flags": [],
+          "price_display": "à partir de 3 000 FCFA"
+        },
+        {
+          "name": "Sauce mouton",
+          "price_raw": "FCFA3000/3500/4000/5000/6000",
+          "prices_fcfa": [
+            3000,
+            3500,
+            4000,
+            5000,
+            6000
+          ],
+          "price_gap": false,
+          "description": "Avec telibô ou riz blanc ou Agbeli",
+          "image_source": "https://logiciel.chezchiro.com/plats/55928847-curry-de-mouton-de-style-indien-avec-sauce-épicée-épaisse-plat-de-viande-de-style-indien.jpg",
+          "status": "unchanged",
+          "october": {
+            "name": "Sauce mouton",
+            "price_raw": "FCFA3000/3500/4000/5000/6000"
+          },
+          "flags": [
+            "The site's photo is a stock image ('curry de mouton de style indien'): never reuse it."
+          ],
+          "price_display": "à partir de 3 000 FCFA"
+        },
+        {
+          "name": "Sauce Gombo Fretri gboman",
+          "price_raw": "FCFA3000/3500/4500/5000/6000",
+          "prices_fcfa": [
+            3000,
+            3500,
+            4500,
+            5000,
+            6000
+          ],
+          "price_gap": false,
+          "description": "avec telibo ou Agbeli ou akassa",
+          "image_source": "https://logiciel.chezchiro.com/plats/IMG-20231012-WA0008.jpg",
+          "status": "new",
+          "flags": [
+            "Not in the October capture.",
+            "Tiers 3 000 / 3 500 / 4 500 (no 4 000), unlike every other dish: typo? Confirm."
+          ],
+          "price_display": "à partir de 3 000 FCFA"
+        },
+        {
+          "name": "Riz gras avec cassoulet",
+          "price_raw": "FCFA4500/50006000/7000/8000",
+          "prices_fcfa": [
+            4500,
+            5000,
+            6000,
+            7000,
+            8000
+          ],
+          "price_gap": false,
+          "description": "avec poulet bicyclette braisé ou lapin braisé ou croupion de dinde ou mouton braisé ou aileron braisé ou poisson. NB: le plats avec tilapia braisé est à partir de 3500",
+          "image_source": "https://logiciel.chezchiro.com/plats/IMG-20231206-WA0001.jpg",
+          "status": "price_changed",
+          "october": {
+            "name": "Mélange riz au gras et cassoulet",
+            "price_raw": "FCFA4000/4500/5000/6000/7000"
+          },
+          "flags": [
+            "Renamed from 'Mélange riz au gras et cassoulet' (October: 4 000 → 7 000); now 4 500 → 8 000, i.e. +500 to +1 000 per tier.",
+            "Raw price has a typo ('50006000'): read as 4500/5000/6000/7000/8000.",
+            "The NB says tilapia 'à partir de 3500', below the dish's lowest tier (4 500): contradiction, confirm."
+          ],
+          "price_display": "à partir de 4 500 FCFA"
+        },
+        {
+          "name": "Telibo",
+          "price_raw": "FCFA3000/3500/../5000/6000",
+          "prices_fcfa": [
+            3000,
+            3500,
+            5000,
+            6000
+          ],
+          "price_gap": true,
+          "description": "Acec sauce graine ou sauce arachides",
+          "image_source": "https://logiciel.chezchiro.com/plats/IMG-20231204-WA0000.jpg",
+          "status": "unchanged",
+          "october": {
+            "name": "Telibo",
+            "price_raw": "FCFA3000/3500/../5000/6000"
+          },
+          "flags": [
+            "The site shows '..' in the price list: a tier is missing."
+          ],
+          "price_display": "à partir de 3 000 FCFA"
+        },
+        {
+          "name": "Igname Pilée",
+          "price_raw": "FCFA3000/3500/.../6000",
+          "prices_fcfa": [
+            3000,
+            3500,
+            6000
+          ],
+          "price_gap": true,
+          "description": "Avec sauce tchayo ou sauce graine ou sauce arachide y compris Perdrix fromage ou lapin de brousse fromage ou Agouti fromage NB: Les plats avec lapin de brousse fromage, perdrix fromage sont à partir de 5000F et Agouti fromage 7000F",
+          "image_source": "https://logiciel.chezchiro.com/plats/IMG-20230910-WA0003(6).jpg",
+          "status": "new",
+          "flags": [
+            "Not in the October capture (their pounded-yam videos are among their most viewed).",
+            "The site shows '...' in the price list: tiers 4 000 and 5 000 missing."
+          ],
+          "price_display": "à partir de 3 000 FCFA"
+        },
+        {
+          "name": "Attieke",
+          "price_raw": "FCFA3000/3500/4000/5000/6000",
+          "prices_fcfa": [
+            3000,
+            3500,
+            4000,
+            5000,
+            6000
+          ],
+          "price_gap": false,
+          "description": "avec poulet bicyclette braisé ou lapin braisé ou mouton braisé ou aileron braisé ou aloco poisson (silivi ou tilapia) ou croupion de dinde. NB: Le plat avec le tilapia est à partir de 4000 et avec poisson silivi à partir de 3000",
+          "image_source": "https://logiciel.chezchiro.com/plats/IMG-20230709-WA0002(6).jpg",
+          "status": "unchanged",
+          "october": {
+            "name": "Attieke",
+            "price_raw": "FCFA3000/3500/4000/5000/6000"
+          },
+          "flags": [],
+          "price_display": "à partir de 3 000 FCFA"
+        },
+        {
+          "name": "Frites avec aloco",
+          "price_raw": "FCFA3000/3500/4000/5000/6000",
+          "prices_fcfa": [
+            3000,
+            3500,
+            4000,
+            5000,
+            6000
+          ],
+          "price_gap": false,
+          "description": "avec poulet bicyclette braisé ou lapin braisé ou mouton Braisé ou aileron braisé ou poisson (silivi ou tilapia) ou croupion de dinde. NB: Le plat avec le tilapia est à partir de 4000",
+          "image_source": "https://logiciel.chezchiro.com/plats/IMG-20231125-WA0015.jpg",
+          "status": "unchanged",
+          "october": {
+            "name": "Frites avec aloco",
+            "price_raw": "FCFA3000/3500/4000/5000/6000"
+          },
+          "flags": [],
+          "price_display": "à partir de 3 000 FCFA"
+        },
+        {
+          "name": "Poulet bicyclette braisé Complet",
+          "price_raw": "FCFA6000f",
+          "prices_fcfa": [
+            6000
+          ],
+          "price_gap": false,
+          "description": "Poulet entier braisé sans accompagnement.",
+          "image_source": "https://logiciel.chezchiro.com/plats/IMG_20221123_105350_519.jpg",
+          "status": "unchanged",
+          "october": {
+            "name": "Poulet bicyclette braisé Complet",
+            "price_raw": "FCFA6000f"
+          },
+          "flags": [
+            "Dine-in booklet: 'Poulet bicyclette complet' 7 000 FCFA and 'moitié' 4 500 FCFA. Delivery 6 000 vs dine-in 7 000: confirm which price the site shows."
+          ],
+          "price_display": "6 000 FCFA"
+        },
+        {
+          "name": "Wassa wassa",
+          "price_raw": "FCFA3000/3500/4000/5000/6000",
+          "prices_fcfa": [
+            3000,
+            3500,
+            4000,
+            5000,
+            6000
+          ],
+          "price_gap": false,
+          "description": "avec poulet bicyclette braisé ou lapin braisé ou mouton braisé ou aileron braisé ou poisson (silivi ou tilapia) ou croupion de dinde NB: Le plat avec le tilapia est à partir de 3500",
+          "image_source": "https://logiciel.chezchiro.com/plats/IMG-20231111-WA0015(2).jpg",
+          "status": "unchanged",
+          "october": {
+            "name": "Wassa wassa",
+            "price_raw": "FCFA3000/3500/4000/5000/6000"
+          },
+          "flags": [],
+          "price_display": "à partir de 3 000 FCFA"
+        },
+        {
+          "name": "Chawarma du chef",
+          "price_raw": "FCFA3500/4000/5000/6000",
+          "prices_fcfa": [
+            3500,
+            4000,
+            5000,
+            6000
+          ],
+          "price_gap": false,
+          "description": "Viande de boeuf et fromage fondant",
+          "image_source": "https://logiciel.chezchiro.com/plats/IMG-20231124-WA0002(1).jpg",
+          "status": "unchanged",
+          "october": {
+            "name": "Chawarma du chef",
+            "price_raw": "FCFA3500/4000/5000/6000"
+          },
+          "flags": [],
+          "price_display": "à partir de 3 500 FCFA"
+        },
+        {
+          "name": "Chawarma standard",
+          "price_raw": "FCFA2000/2500/3000/4000",
+          "prices_fcfa": [
+            2000,
+            2500,
+            3000,
+            4000
+          ],
+          "price_gap": false,
+          "description": "Avec Viande de bœuf",
+          "image_source": "https://logiciel.chezchiro.com/plats/IMG-20231124-WA0002(1).jpg",
+          "status": "unchanged",
+          "october": {
+            "name": "Chawarma standard",
+            "price_raw": "FCFA2000/2500/3000/4000"
+          },
+          "flags": [],
+          "price_display": "à partir de 2 000 FCFA"
+        },
+        {
+          "name": "Portions frites",
+          "price_raw": "FCFA1000",
+          "prices_fcfa": [
+            1000
+          ],
+          "price_gap": false,
+          "description": "portions de frites, aloko, ou de riz",
+          "image_source": "https://logiciel.chezchiro.com/plats/Frites-maison.jpg",
+          "status": "unchanged",
+          "october": {
+            "name": "Portions frites",
+            "price_raw": "FCFA1000"
+          },
+          "flags": [],
+          "price_display": "1 000 FCFA"
+        },
+        {
+          "name": "Riz au gras",
+          "price_raw": "FCFA3000/3500/4000.../6000",
+          "prices_fcfa": [
+            3000,
+            3500,
+            4000,
+            6000
+          ],
+          "price_gap": true,
+          "description": "avec poulet bicyclette ou lapin braisé ou mouton braisé ou aileron braisé ou poisson(silivi ou tilapia) NB: le plat avec le tilapia est à partir de 3500",
+          "image_source": "https://logiciel.chezchiro.com/plats/IMG-20230910-WA0002(2).jpg",
+          "status": "unchanged",
+          "october": {
+            "name": "Riz au gras",
+            "price_raw": "FCFA3000/3500/4000.../6000"
+          },
+          "flags": [
+            "The site shows '...' in the price list: tier 5 000 missing."
+          ],
+          "price_display": "à partir de 3 000 FCFA"
+        }
+      ]
+    },
+    {
+      "id": "dessert",
+      "label": "Desserts",
+      "source": "site",
+      "items": [
+        {
+          "name": "degue couscous",
+          "price_raw": "FCFA600",
+          "prices_fcfa": [
+            600
+          ],
+          "price_gap": false,
+          "description": "0,33cl",
+          "image_source": "https://logiciel.chezchiro.com/plats/IMG-20231130-WA0042.jpg",
+          "status": "unchanged",
+          "october": {
+            "name": "degue couscous",
+            "price_raw": "FCFA600"
+          },
+          "flags": [],
+          "price_display": "600 FCFA"
+        },
+        {
+          "name": "Yaourt",
+          "price_raw": "FCFA600",
+          "prices_fcfa": [
+            600
+          ],
+          "price_gap": false,
+          "description": "0,33cl",
+          "image_source": "https://logiciel.chezchiro.com/plats/IMG-20231130-WA0043.jpg",
+          "status": "unchanged",
+          "october": {
+            "name": "Yaourt",
+            "price_raw": "FCFA600"
+          },
+          "flags": [],
+          "price_display": "600 FCFA"
+        }
+      ]
+    },
+    {
+      "id": "jus",
+      "label": "Jus",
+      "source": "site",
+      "items": [
+        {
+          "name": "Jus de Bissap",
+          "price_raw": "FCFA500",
+          "prices_fcfa": [
+            500
+          ],
+          "price_gap": false,
+          "description": "0,5 litre",
+          "image_source": "https://logiciel.chezchiro.com/plats/IMG-20231130-WA0039.jpg",
+          "status": "unchanged",
+          "october": {
+            "name": "Jus de Bissap",
+            "price_raw": "FCFA500"
+          },
+          "flags": [],
+          "price_display": "500 FCFA"
+        },
+        {
+          "name": "jus de tamarin",
+          "price_raw": "FCFA500",
+          "prices_fcfa": [
+            500
+          ],
+          "price_gap": false,
+          "description": "0,5 Litre",
+          "image_source": "https://logiciel.chezchiro.com/plats/IMG-20231130-WA0041.jpg",
+          "status": "unchanged",
+          "october": {
+            "name": "jus de tamarin",
+            "price_raw": "FCFA500"
+          },
+          "flags": [],
+          "price_display": "500 FCFA"
+        },
+        {
+          "name": "Jus de gingembre",
+          "price_raw": "FCFA500",
+          "prices_fcfa": [
+            500
+          ],
+          "price_gap": false,
+          "description": "0,5 litre",
+          "image_source": "https://logiciel.chezchiro.com/plats/IMG-20231130-WA0038.jpg",
+          "status": "unchanged",
+          "october": {
+            "name": "Jus de gingembre",
+            "price_raw": "FCFA500"
+          },
+          "flags": [],
+          "price_display": "500 FCFA"
+        }
+      ]
+    }
+  ],
+  "removed_since_october": [
+    {
+      "name": "Croupion de dinde",
+      "october_price_raw": "FCFA3000/3500/4000/5000/6000",
+      "note": "No longer a dish of its own; croupion de dinde still appears as a protein option in other dishes."
+    },
+    {
+      "name": "Mélange riz au gras et cassoulet",
+      "october_price_raw": "FCFA4000/4500/5000/6000/7000",
+      "note": "Replaced by 'Riz gras avec cassoulet' at higher prices."
+    },
+    {
+      "name": "Riz au gras au petit pois",
+      "october_price_raw": "FCFA3000/3500/4000/5000/6000",
+      "note": "Gone from the site. A plate of riz au gras with peas and ailerons appears in their 26 Nov 2026 TikTok: maybe still made, confirm."
+    },
+    {
+      "name": "Hors d'oeuvres à Chaud",
+      "october_price_raw": "FCFA3000/3500/4000/5000/6000",
+      "note": "Gone from the site; the dine-in booklet has a red 'Entrées chaudes' box (unreadable)."
+    },
+    {
+      "name": "Jus d'ananas (0,5 L, separate item)",
+      "october_price_raw": "FCFA500",
+      "note": "The separate item is gone; pineapple juice still sold in the combined 'Jus d'ananas, Bissap, gingembre ou tamarin' item."
+    }
+  ],
+  "dine_in_booklet": {
+    "id": "livret-sur-place",
+    "label": "Livret « Menu spécial ouverture » (sur place, Calavi Tankpè)",
+    "source": "TikTok @restauchezchiro, video 7717655004986871047 (10 Dec 2026), 720×1280 frames 9–20 s; cross-checked on frame f_070",
+    "confidence": "Read from a moving 720p phone video. Names are reliable where printed large; every price is 'lu sur vidéo, à confirmer'. Prices not legible are null.",
+    "sections": [
+      {
+        "title": "Nos grillades · Viandes rouges",
+        "items": [
+          {
+            "name": "Steak de bœuf",
+            "price_fcfa": 7000,
+            "price_display": "7 000 FCFA"
+          },
+          {
+            "name": "Filet de bœuf",
+            "price_fcfa": 7000,
+            "price_display": "7 000 FCFA"
+          },
+          {
+            "name": "Langue de bœuf braisée",
+            "price_fcfa": 7000,
+            "price_display": "7 000 FCFA"
+          },
+          {
+            "name": "Mouton braisé",
+            "price_fcfa": 7000,
+            "price_display": "7 000 FCFA"
+          },
+          {
+            "name": "Choukouya de mouton chez Chiro",
+            "price_fcfa": 7000,
+            "price_display": "7 000 FCFA"
+          },
+          {
+            "name": "Choukouya de mouton du … (second line unreadable)",
+            "price_fcfa": 7000,
+            "price_display": "7 000 FCFA"
+          }
+        ]
+      },
+      {
+        "title": "Nos grillades · Nos brochettes (assiette de 2 tiges)",
+        "items": [
+          {
+            "name": "Brochettes de bœuf",
+            "price_fcfa": null,
+            "price_display": "Prix à confirmer",
+            "note": "4 500 or 6 500, unreadable"
+          },
+          {
+            "name": "Brochettes de poulet",
+            "price_fcfa": null,
+            "price_display": "Prix à confirmer",
+            "note": "4 500 or 6 500, unreadable"
+          },
+          {
+            "name": "Brochettes de poisson",
+            "price_fcfa": 7000,
+            "price_display": "7 000 FCFA"
+          },
+          {
+            "name": "Brochettes d'escargots",
+            "price_fcfa": 7000,
+            "price_display": "7 000 FCFA"
+          }
+        ]
+      },
+      {
+        "title": "Nos grillades · Viandes blanches",
+        "items": [
+          {
+            "name": "Aileron braisé",
+            "price_fcfa": 6000,
+            "price_display": "6 000 FCFA"
+          },
+          {
+            "name": "Poulet bicyclette moitié",
+            "price_fcfa": 4500,
+            "price_display": "4 500 FCFA"
+          },
+          {
+            "name": "Poulet bicyclette complet",
+            "price_fcfa": 7000,
+            "price_display": "7 000 FCFA",
+            "note": "Online delivery menu: 6 000"
+          },
+          {
+            "name": "Lapin braisé",
+            "price_fcfa": 6000,
+            "price_display": "6 000 FCFA"
+          },
+          {
+            "name": "Suprême de poulet sauce … (unreadable)",
+            "price_fcfa": 8000,
+            "price_display": "8 000 FCFA"
+          },
+          {
+            "name": "Poulet fondant à la crème et aux légumes",
+            "price_fcfa": 8000,
+            "price_display": "8 000 FCFA"
+          }
+        ]
+      },
+      {
+        "title": "Nos grillades · Gambas & fruits de mer",
+        "items": [
+          {
+            "name": "Gambas braisées Chez Chiro",
+            "price_fcfa": 10000,
+            "price_display": "10 000 FCFA"
+          },
+          {
+            "name": "Gambas à l'ail et au persil",
+            "price_fcfa": 10000,
+            "price_display": "10 000 FCFA"
+          },
+          {
+            "name": "Gambas croustillantes",
+            "price_fcfa": 10000,
+            "price_display": "10 000 FCFA"
+          },
+          {
+            "name": "Gambas façon provençale",
+            "price_fcfa": 10000,
+            "price_display": "10 000 FCFA"
+          },
+          {
+            "name": "Le Trésor des Mers (calamars, poisson, crevettes et …)",
+            "price_fcfa": 13000,
+            "price_display": "13 000 FCFA"
+          }
+        ]
+      },
+      {
+        "title": "Nos fast food · Nos burgers",
+        "items": [
+          {
+            "name": "Hamburger",
+            "price_fcfa": null,
+            "price_display": "Prix à confirmer"
+          },
+          {
+            "name": "Cheeseburger",
+            "price_fcfa": null,
+            "price_display": "Prix à confirmer"
+          },
+          {
+            "name": "Burger Chiro",
+            "price_fcfa": null,
+            "price_display": "Prix à confirmer"
+          },
+          {
+            "name": "Chicken Burger",
+            "price_fcfa": null,
+            "price_display": "Prix à confirmer"
+          },
+          {
+            "name": "Double Burger",
+            "price_fcfa": null,
+            "price_display": "Prix à confirmer"
+          },
+          {
+            "name": "Double Cheese Burger",
+            "price_fcfa": null,
+            "price_display": "Prix à confirmer"
+          }
+        ],
+        "note": "Prices printed but not legible. Supplements box: fromage cheese / mozzarella (two prices, about 1 000 and 1 500, unreadable)."
+      },
+      {
+        "title": "Nos fast food · Nos shawarmas",
+        "items": [
+          {
+            "name": "Shawarma viande",
+            "price_fcfa": null,
+            "price_display": "Prix à confirmer"
+          },
+          {
+            "name": "Shawarma poulet",
+            "price_fcfa": null,
+            "price_display": "Prix à confirmer"
+          },
+          {
+            "name": "Shawarma du Chef fondant",
+            "price_fcfa": null,
+            "price_display": "Prix à confirmer"
+          }
+        ]
+      },
+      {
+        "title": "Nos fast food · Nos subs",
+        "items": [
+          {
+            "name": "Steak Sub",
+            "price_fcfa": null,
+            "price_display": "Prix à confirmer"
+          },
+          {
+            "name": "Chicken Sub",
+            "price_fcfa": null,
+            "price_display": "Prix à confirmer"
+          },
+          {
+            "name": "Crispy Chicken Sub",
+            "price_fcfa": null,
+            "price_display": "Prix à confirmer"
+          },
+          {
+            "name": "Tuna Sub",
+            "price_fcfa": null,
+            "price_display": "Prix à confirmer"
+          }
+        ]
+      },
+      {
+        "title": "Nos fast food · Nos assiettes",
+        "items": [
+          {
+            "name": "Assiette Crispy",
+            "price_fcfa": null,
+            "price_display": "Prix à confirmer"
+          },
+          {
+            "name": "Assiette poulet braisé (?)",
+            "price_fcfa": null,
+            "price_display": "Prix à confirmer"
+          },
+          {
+            "name": "Assiette shawarma viande (?)",
+            "price_fcfa": null,
+            "price_display": "Prix à confirmer"
+          },
+          {
+            "name": "Assiette shawarma poulet (?)",
+            "price_fcfa": null,
+            "price_display": "Prix à confirmer"
+          }
+        ],
+        "note": "Names partly unreadable."
+      },
+      {
+        "title": "Nos entrées",
+        "items": [
+          {
+            "name": "Entrées froides: three salads, the first 'Salade Chez Chiro' (?)",
+            "price_fcfa": null,
+            "price_display": "Prix à confirmer"
+          },
+          {
+            "name": "Entrées chaudes: one item (hors d'œuvre à chaud ?)",
+            "price_fcfa": null,
+            "price_display": "Prix à confirmer"
+          }
+        ],
+        "note": "Prices about 5 000 / 6 500 / 5 000 seen at an angle, not attributable."
+      },
+      {
+        "title": "Other pages (not readable)",
+        "items": [],
+        "note": "A 'Cuisine africaine' page with 'Sauces spéciales' and 'Accompagnements' boxes is visible behind the fast-food page (frame f_043) but unreadable. No drinks or cocktail page seen."
+      }
+    ]
+  },
+  "seen_in_videos": {
+    "id": "vu-en-video",
+    "label": "Served at the new restaurant, seen in their own videos, not on any printed or online menu",
+    "items": [
+      {
+        "name": "Pizza (poulet, poivron, olives, maïs)",
+        "seen_in": [
+          "tiktok 7717954553995398418",
+          "tiktok 7717637857862618420",
+          "tiktok photo 7717653403857456392"
+        ],
+        "price": null
+      },
+      {
+        "name": "Cocktails (dégradé rouge-orange, mojito)",
+        "seen_in": [
+          "tiktok 7717655096972053767",
+          "tiktok 7715549198229245192",
+          "tiktok 7717303812301769992"
+        ],
+        "price": null
+      },
+      {
+        "name": "Poisson braisé, gari / attiéké, piment vert",
+        "seen_in": [
+          "tiktok 7716559356040432904",
+          "tiktok 7716568400050294024 ('ce plat est disponible au restaurant')"
+        ],
+        "price": null
+      },
+      {
+        "name": "Sauce arachide avec pâte jaune / akassa",
+        "seen_in": [
+          "tiktok 7716316174094535943",
+          "tiktok 7715491702399716609"
+        ],
+        "price": null
+      },
+      {
+        "name": "Amiwo (Bomiwo)",
+        "seen_in": [
+          "tiktok 7717032264630111495"
+        ],
+        "price": null
+      },
+      {
+        "name": "Gombo (crabe, poisson) avec akassa",
+        "seen_in": [
+          "tiktok 7717032675873262866",
+          "tiktok 7714282254490553607 (sticker '3500f')"
+        ],
+        "price": "3500 shown as a sticker on the video, no size given"
+      },
+      {
+        "name": "Bière pression, bières et vins en bouteille",
+        "seen_in": [
+          "tiktok 7715549198229245192",
+          "tiktok 7717420954757991681 (bar)"
+        ],
+        "price": null
+      }
+    ]
+  }
+}

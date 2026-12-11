@@ -4,3 +4,7 @@ node_modules/
 .vercel
 *.tsbuildinfo
 .DS_Store
+
+# Research media (large files, kept local)
+research/media/
+research/raw-videos/
