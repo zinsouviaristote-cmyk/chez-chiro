@@ -248,6 +248,18 @@ On Facebook: the ribbon-cutting reel of 4 Dec (87 K views) and, from October, «
 15. **The other site** chezchiro.vercel.app: do they know who made it?
 16. **Instagram:** keep it in the footer or not?
 
+### 9.1 Added by the site rounds R1 and R2 (15 Dec 2026)
+
+17. **WhatsApp and call links used on the site:** `wa.me/22956499982` (displayed +229 01 56 49 99 82) and `tel:+2290160408324` (+229 01 60 40 83 24). A **third number, 01 97 25 96 23**, appears on the Facebook cover and the opening flyer: whose is it, and should it be on the site?
+18. **Consent of the 14 guests** shown in « Ils sont passés chez Chiro » (the photographer's opening-day set, Facebook post of 4 Dec 2026), and the photographer's clean originals (no logos, no date banner).
+19. **L'étage:** the clip shows the lit upper floor seen from outside at night: is it the étage? An inside shot?
+20. **The rooftop clip** shows the rooftop at dusk set up for the Grand Banquet royal (5 Dec; captioned so on the site): fine to show, or wait for an ordinary evening?
+21. **The ground-floor loop** (reel of 5 Dec, the orange velvet room): confirm it is the rez-de-chaussée.
+22. **The riz rouge clip** in La cuisine: is it the riz au gras?
+23. **« Près de dix ans »** of delivery (L'histoire) and the 6 Dec line of the opening programme.
+24. **Facebook « À propos »:** the address still reads « En ligne, Cotonou, Benin », no hours, the phone in 8 digits (56 49 99 82): may the owner update it (Calavi Tankpè address, 8h–2h / 5h le week-end, 10-digit numbers)?
+25. **The pin** (6.4339144, 2.3351678), unchanged since round 0.
+
 ---
 
 ## 10. Decisions for Aristote
@@ -265,7 +277,7 @@ On Facebook: the ribbon-cutting reel of 4 Dec (87 K views) and, from October, «
 
 ## 11. Launch checklist (unchanged rules, new facts)
 
-- Remove `noindex`, restore the sitemap line, set `SITE_URL` to the real domain.
+- Remove `noindex` (root metadata in `src/app/layout.tsx`), restore the sitemap line in `src/app/robots.ts`, set `SITE_URL` (`src/lib/site.ts`, today `https://chez-chiro.vercel.app`) to the real domain, then regenerate the Open Graph image if the headline changes (`research/tools/og-image.py`).
 - New address, pin, hours and phones in one config file, the JSON-LD (`Restaurant`, `Menu`), the footer and the map.
 - WhatsApp links tested on a phone with the format chosen in §10.
 - Owner fixes on Google: address, hours, phone (10 digits), categories, photos of the room; replies to reviews.
@@ -275,7 +287,7 @@ On Facebook: the ribbon-cutting reel of 4 Dec (87 K views) and, from October, «
 
 ## 12. Not accessed / limits
 
-- Facebook photo pages (login wall); the WhatsApp channel's content; Instagram posts (not opened).
+- Facebook photo pages: login wall in round 0; read in R2 (15 Dec 2026) through Aristote's logged-in Chrome, read-only (MEDIA.md, « R2 Facebook round »). The WhatsApp channel's content and Instagram posts: not opened.
 - chezchiro.com blocks scripted requests (Cloudflare): read in the browser only.
 - The dine-in booklet is read from a moving 720p video: names reliable where printed large, prices to confirm, several pages unreadable.
 - Ten lower-priority Facebook reels were not downloaded (listed in MEDIA.md).

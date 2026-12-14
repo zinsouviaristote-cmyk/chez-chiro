@@ -8,3 +8,9 @@ node_modules/
 # Research media (large files, kept local)
 research/media/
 research/raw-videos/
+
+# Never committed (CLAUDE.md)
+.env*
+/screenshots/
+demo/
+_tools/

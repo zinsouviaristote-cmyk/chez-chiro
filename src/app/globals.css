@@ -1,72 +1,121 @@
 @import "tailwindcss";
+@source not "../../research";
+@source not "../../screenshots";
 
 /*
-  Chez Chiro — design tokens (see reference-design.md)
-  Uber's structure and type logic, Chez Chiro's colours:
-  orange   #E7641B → primary action (white bold text, 19px min)
-  brown    #311408 → dark surfaces: bands, footer, mobile bar, hero overlay
-  ink      #272928 → text
-  cream    #FDFBF1 → canvas
-  surface  #F5F1E3 → the one soft surface (cards, alternating bands)
-  spark    #F2730D → small highlights only (stars, dots)
-  One family: Figtree. No serif, no italics, no shadows, no gradients.
+  Chez Chiro R1 — design tokens (see reference-design.md)
+  night       #101211 → dark bands, mobile panel
+  anthracite  #272928 → text on white, footer
+  white       #FFFFFF → light sections
+  mist        #F4F4F3 → fields, chips, tracks on white
+  orange      #E7641B → the one accent (filled buttons, active states)
+  Instrument Sans for everything, Azeret Mono for facts only.
+  The October tokens (cream, surface, brown, ink…) are kept as aliases so
+  /menu keeps working until its own round.
 */
 @theme {
+  --color-night: #101211;
+  --color-char: #1b1d1c;
+  --color-anthracite: #272928;
+  --color-mist: #f4f4f3;
+  --color-line: #e6e7e6;
+  --color-muted: #5e6260;
+  --color-muted-night: #a3a6a4;
+  --color-tone2: #878a88;
+  --color-tone2-night: #6e7270;
   --color-orange: #e7641b;
-  --color-orange-deep: #cf5310;
-  --color-brown: #311408;
+  /* Orange for small text on anthracite / night (5.2:1 on #272928). */
+  --color-orange-light: #f07a35;
+  --color-orange-press: #c9531a;
+
+  /* Aliases for /menu (October names, R1 values) */
+  --color-orange-deep: #c9531a;
+  --color-brown: #272928;
   --color-ink: #272928;
-  --color-ink-soft: #5c5a55;
-  --color-cream: #fdfbf1;
-  --color-surface: #f5f1e3;
-  --color-line: #e3ddcd;
-  --color-spark: #f2730d;
-  /* WhatsApp preview ("Commandez en trois étapes"): cream-tinted chat, WhatsApp's light green */
-  --color-chat: #f1eadb;
+  --color-ink-soft: #5e6260;
+  --color-cream: #ffffff;
+  --color-surface: #f4f4f3;
+  --color-spark: #e7641b;
+  --color-chat: #f4f4f3;
   --color-wa-out: #d9fdd3;
 
-  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-azeret), ui-monospace, monospace;
 
   /* Type scale (mobile → desktop) */
   --text-display: clamp(2.25rem, 1.35rem + 3.7vw, 4.5rem);
-  --text-display--line-height: 1.08;
-  --text-display--letter-spacing: -0.02em;
-  --text-display--font-weight: 700;
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.04em;
+  --text-display--font-weight: 600;
 
   --text-heading: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
-  --text-heading--line-height: 1.22;
-  --text-heading--letter-spacing: -0.01em;
-  --text-heading--font-weight: 700;
+  --text-heading--line-height: 1.12;
+  --text-heading--letter-spacing: -0.03em;
+  --text-heading--font-weight: 600;
 
   --text-heading-sm: 1.5rem;
-  --text-heading-sm--line-height: 1.33;
-  --text-heading-sm--font-weight: 700;
+  --text-heading-sm--line-height: 1.2;
+  --text-heading-sm--letter-spacing: -0.02em;
+  --text-heading-sm--font-weight: 600;
 
   --text-subheading: 1.125rem;
-  --text-subheading--line-height: 1.33;
+  --text-subheading--line-height: 1.4;
   --text-subheading--font-weight: 500;
 
   --text-body: 1rem;
-  --text-body--line-height: 1.5;
+  --text-body--line-height: 1.55;
 
   --text-small: 0.875rem;
   --text-small--line-height: 1.5;
 
   --text-caption: 0.75rem;
-  --text-caption--line-height: 1.67;
+  --text-caption--line-height: 1.6;
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Scroll-linked values (reference-design.md §6). Initial values are the
+   complete, static state: doors open, line 2 two-tone, gallery lit. */
+@property --open {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+@property --fill {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --hx {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --vp {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --lit {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
 @layer base {
   html {
-    scroll-behavior: smooth;
+    --hh: 3.5rem;
     -webkit-tap-highlight-color: transparent;
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: var(--hh);
+  }
+  @media (min-width: 1024px) {
+    html {
+      --hh: 4rem;
+    }
   }
 
   body {
-    background: var(--color-cream);
+    background: #fff;
     color: var(--color-ink);
     font-family: var(--font-sans);
     font-size: 1rem;
@@ -80,6 +129,7 @@
   h2,
   h3 {
     text-wrap: balance;
+    font-weight: 600;
   }
 
   p {
@@ -98,9 +148,6 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
     *,
     *::before,
     *::after {
@@ -112,20 +159,22 @@
 }
 
 @layer components {
+  /* One grid: content ≤ 1280px, side margins 20 / 32 / 48px. */
   .container-site {
     width: 100%;
-    max-width: calc(1200px + 4rem);
+    max-width: calc(1280px + 2 * var(--gx));
     margin-inline: auto;
-    padding-inline: 1rem;
+    padding-inline: var(--gx);
+    --gx: 1.25rem;
   }
   @media (min-width: 640px) {
     .container-site {
-      padding-inline: 1.5rem;
+      --gx: 2rem;
     }
   }
-  @media (min-width: 768px) {
+  @media (min-width: 1024px) {
     .container-site {
-      padding-inline: 2rem;
+      --gx: 3rem;
     }
   }
 
@@ -159,9 +208,9 @@
     justify-content: center;
     gap: 0.625rem;
     width: 100%;
-    min-height: 3.5rem;
+    min-height: 3.25rem;
     padding: 0.75rem 1.5rem;
-    border-radius: 0.5rem;
+    border-radius: 9999px;
     font-size: 1rem;
     font-weight: 700;
     line-height: 1.25;
@@ -174,7 +223,7 @@
     inset: 0;
     z-index: -1;
     border-radius: inherit;
-    background: var(--btn-hover, rgb(49 20 8 / 0.14));
+    background: var(--btn-hover, rgb(16 18 17 / 0.14));
     opacity: 0;
     transition: opacity 0.2s ease;
   }
@@ -195,13 +244,13 @@
     background: var(--color-orange);
     color: #fff;
     font-size: 1.1875rem;
-    --btn-hover: rgb(49 20 8 / 0.14);
+    --btn-hover: var(--color-orange-press);
   }
 
   .btn-secondary {
     background: var(--color-brown);
     color: #fff;
-    --btn-hover: rgb(253 251 241 / 0.1);
+    --btn-hover: rgb(255 255 255 / 0.1);
   }
 
   .btn-outline {
@@ -215,13 +264,13 @@
     background: var(--color-cream);
     color: var(--color-brown);
     font-size: 1.1875rem;
-    --btn-hover: rgb(49 20 8 / 0.1);
+    --btn-hover: rgb(16 18 17 / 0.08);
   }
 
   .btn-outline-light {
-    border: 1px solid rgb(253 251 241 / 0.6);
+    border: 1px solid rgb(255 255 255 / 0.6);
     color: #fff;
-    --btn-hover: rgb(253 251 241 / 0.12);
+    --btn-hover: rgb(255 255 255 / 0.12);
   }
 
   .btn-sm {
@@ -318,52 +367,6 @@
   }
   .no-scrollbar::-webkit-scrollbar {
     display: none;
-  }
-}
-
-/*
-  Hero — CSS only, so the text paints with the first frame (no JS state):
-  words rise in one after another, the rest follows, the photo drifts slowly.
-*/
-@keyframes hero-rise {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 0.45em, 0);
-  }
-}
-@keyframes hero-fade {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 16px, 0);
-  }
-}
-@keyframes ken-burns {
-  from {
-    transform: scale(1);
-  }
-  to {
-    transform: scale(1.07) translate3d(-1.2%, -1%, 0);
-  }
-}
-.hero-word {
-  display: inline-block;
-  animation: hero-rise 0.6s var(--ease-out-soft) both;
-  animation-delay: calc(var(--i, 0) * 70ms + 80ms);
-}
-.hero-fade {
-  animation: hero-fade 0.6s var(--ease-out-soft) both;
-  animation-delay: var(--d, 0.35s);
-}
-.ken-burns {
-  transform-origin: 55% 45%;
-  animation: ken-burns 26s ease-in-out infinite alternate;
-  will-change: transform;
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-word,
-  .hero-fade,
-  .ken-burns {
-    animation: none;
   }
 }
 
@@ -468,160 +471,361 @@
   }
 }
 
-/*
-  WhatsApp preview ("Commandez en trois étapes"). <PlayOnView> sets
-  data-play="on" once the card is half on screen; the conversation then plays
-  once (~3.4 s, transform and opacity only) and the matching step lights up.
-  Timeline: 0 s step 1 · 0.6 s customer message, step 2 · 1.25 s typing ·
-  2.2 s read ticks · 2.35 s reply, step 3 · 3.4 s steps back to normal.
-*/
-.bubble-out,
-.bubble-in {
-  position: relative;
+/* ───────────────────────── R1 shared components ───────────────────────── */
+
+/* Mono fact label: hours, levels, dates, view counts. Never an eyebrow. */
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
 }
-.bubble-out::before,
-.bubble-in::before {
+
+.h1 {
+  font-size: clamp(2.75rem, 1.6rem + 5.2vw, 6.5rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+}
+.h2 {
+  font-size: clamp(2.125rem, 1.5rem + 2.8vw, 4rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+}
+.h3 {
+  font-size: clamp(1.375rem, 1.2rem + 0.5vw, 1.75rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+.lead {
+  font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+  line-height: 1.5;
+  letter-spacing: -0.005em;
+}
+
+/*
+  Two-tone headings (Morphic): line 1 full colour, line 2 muted. Line 2 fills
+  to full colour from left to right as the heading crosses the screen (--fill,
+  scroll-linked; 0 = two-tone, the static state).
+*/
+.tt {
+  --tt-full: var(--color-anthracite);
+  --tt-mute: var(--color-tone2);
+}
+.night .tt,
+.tt.on-night {
+  --tt-full: #fff;
+  --tt-mute: var(--color-tone2-night);
+}
+.tt > span {
+  display: block;
+}
+.tt__1 {
+  color: var(--tt-full);
+}
+.tt__2 {
+  color: var(--tt-mute);
+  background-image: linear-gradient(90deg, var(--tt-full) 0 46%, var(--tt-mute) 54% 100%);
+  background-size: 220% 100%;
+  background-position-x: calc(100% - var(--fill) * 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+html[data-scrub="css"] .tt {
+  animation: tt-fill linear both;
+  animation-timeline: view();
+  animation-range: entry 100% cover 52%;
+}
+@keyframes tt-fill {
+  from {
+    --fill: 0;
+  }
+  to {
+    --fill: 1;
+  }
+}
+
+/* Section header: H2 in columns 1–8, lead under it in 1–6, the section's
+   control at the end of the lead's line in 9–12. */
+.sh {
+  display: grid;
+  gap: 1rem 2rem;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+.sh > .tt {
+  grid-column: 1 / -1;
+}
+.sh__lead {
+  grid-column: 1 / -1;
+  max-width: 36rem;
+}
+.sh__aside {
+  grid-column: 1 / -1;
+}
+@media (min-width: 1024px) {
+  .sh {
+    column-gap: 2rem;
+  }
+  .sh > .tt {
+    grid-column: 1 / span 9;
+  }
+  .sh__lead {
+    grid-column: 1 / span 6;
+  }
+  .sh__aside {
+    grid-column: 9 / -1;
+    justify-self: end;
+    align-self: end;
+  }
+}
+
+/* Section rhythm: 64px phones, 96px from 1024px; 32 / 48px header → content. */
+.band-y {
+  padding-block: 4rem;
+}
+.sh-gap {
+  margin-top: 2rem;
+}
+@media (min-width: 1024px) {
+  .band-y {
+    padding-block: 6rem;
+  }
+  .sh-gap {
+    margin-top: 3rem;
+  }
+}
+
+/*
+  Buttons, R1 (pills, 52px). Primary: « le point chaud » — a darker circle
+  grows from the arrow's position to fill the pill while the arrow moves 3px
+  forward; on touch the same circle runs on press.
+*/
+.pill {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 3.25rem;
+  padding: 0.75rem 1.5rem;
+  overflow: hidden;
+  border-radius: 9999px;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.12s var(--ease-out-soft);
+}
+.pill:active {
+  transform: scale(0.98);
+}
+.pill__arrow {
+  display: inline-grid;
+  transition: transform 0.26s var(--ease-out-soft);
+}
+.pill:is(:hover, :focus-visible, :active) .pill__arrow {
+  transform: translateX(3px);
+}
+.pill-primary {
+  background: var(--color-orange);
+  color: #fff;
+}
+.pill-primary::before {
   content: "";
   position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-orange-press);
+  clip-path: circle(0 at calc(100% - 2.1rem) 50%);
+  transition: clip-path 0.26s var(--ease-out-soft);
+}
+.pill-primary.pill--icon-left::before {
+  clip-path: circle(0 at 2.2rem 50%);
+}
+.pill-primary:is(:focus-visible, :active)::before {
+  clip-path: circle(140% at calc(100% - 2.1rem) 50%);
+}
+.pill-primary.pill--icon-left:is(:focus-visible, :active)::before {
+  clip-path: circle(140% at 2.2rem 50%);
+}
+@media (hover: hover) and (pointer: fine) {
+  .pill-primary:hover::before {
+    clip-path: circle(140% at calc(100% - 2.1rem) 50%);
+  }
+  .pill-primary.pill--icon-left:hover::before {
+    clip-path: circle(140% at 2.2rem 50%);
+  }
+}
+/* Secondary on night: white outline → white fill. On white: anthracite. */
+.pill-ghost-night {
+  border: 1px solid rgb(255 255 255 / 0.42);
+  color: #fff;
+}
+.pill-ghost {
+  border: 1px solid var(--color-anthracite);
+  color: var(--color-anthracite);
+}
+@media (hover: hover) and (pointer: fine) {
+  .pill-ghost-night:hover {
+    background: #fff;
+    border-color: #fff;
+    color: var(--color-night);
+  }
+  .pill-ghost:hover {
+    background: var(--color-anthracite);
+    color: #fff;
+  }
+}
+.pill-ghost-night:active {
+  background: #fff;
+  color: var(--color-night);
+}
+.pill-ghost:active {
+  background: var(--color-anthracite);
+  color: #fff;
+}
+.pill-dark {
+  background: var(--color-anthracite);
+  color: #fff;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pill-dark:hover {
+    background: var(--color-night);
+  }
+}
+
+/* Text link: arrow 4px forward, a 1px underline drawn from the left. */
+.tlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.tlink__label {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 0.24s var(--ease-out-soft);
+}
+.tlink__arrow {
+  display: inline-grid;
+  transition: transform 0.24s var(--ease-out-soft);
+}
+.tlink:is(:hover, :focus-visible, :active) .tlink__label {
+  background-size: 100% 1px;
+}
+.tlink:is(:hover, :focus-visible, :active) .tlink__arrow {
+  transform: translateX(4px);
+}
+
+/* Round arrow buttons (card rows) */
+.round {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 9999px;
+  border: 1px solid var(--color-line);
+  color: var(--color-anthracite);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    opacity 0.2s ease;
+}
+.round:disabled {
+  opacity: 0.3;
+}
+@media (hover: hover) and (pointer: fine) {
+  .round:not(:disabled):hover {
+    background: var(--color-anthracite);
+    border-color: var(--color-anthracite);
+    color: #fff;
+  }
+}
+.round:not(:disabled):active {
+  background: var(--color-anthracite);
+  color: #fff;
+}
+
+/* Night surfaces */
+.night {
+  background-color: var(--color-night);
+  color: #fff;
+  --rule: rgb(255 255 255 / 0.12);
+}
+.light {
+  background-color: #fff;
+  color: var(--color-anthracite);
+  --rule: var(--color-line);
+}
+
+/*
+  Reveals (homepage): armed by script only for blocks below the viewport at
+  hydration, so nothing is hidden without JS, on an anchor or above the fold.
+  [data-rv] fades up 16px; [data-rv-group] staggers its children 60ms apart.
+*/
+html[data-motion="on"] [data-rv][data-armed],
+html[data-motion="on"] [data-rv-group][data-armed] > * {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+}
+html[data-motion="on"] [data-rv],
+html[data-motion="on"] [data-rv-group] > * {
+  transition:
+    opacity 0.6s var(--ease-out-soft),
+    transform 0.6s var(--ease-out-soft);
+  transition-delay: calc(var(--i, 0) * 60ms);
+}
+
+/* ───────────────────────── Header ───────────────────────── */
+/*
+  R2: always visible, 56px on phones and 64px from 1024px. Transparent over
+  the homepage hero (html[data-header="clear"], set before the first paint),
+  solid anthracite everywhere else. The white logo on both. The current
+  section's link turns orange (no bar under it); none in the hero.
+*/
+.site-header {
+  position: sticky;
   top: 0;
-  width: 0.5rem;
-  height: 0.625rem;
-  background: inherit;
+  z-index: 50;
+  height: var(--hh);
+  border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  background-color: var(--color-anthracite);
+  color: #fff;
+  --link: rgb(255 255 255 / 0.76);
+  --link-on: #fff;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease;
 }
-.bubble-out::before {
-  right: -0.5rem;
-  clip-path: polygon(0 0, 100% 0, 0 100%);
+html[data-header="clear"] .site-header {
+  background-color: rgb(39 41 40 / 0);
+  border-bottom-color: transparent;
 }
-.bubble-in::before {
-  left: -0.5rem;
-  clip-path: polygon(0 0, 100% 0, 100% 100%);
+.nav-link {
+  color: var(--link);
+  transition: color 0.2s ease;
 }
-
-@keyframes chat-in {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 10px, 0) scale(0.97);
-  }
+.nav-link:hover {
+  color: var(--link-on);
 }
-@keyframes chat-typing {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, 6px, 0);
-  }
-  15%,
-  85% {
-    opacity: 1;
-    transform: none;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-@keyframes chat-fade {
-  from {
-    opacity: 0;
-  }
-}
-@keyframes chat-dot {
-  0%,
-  60%,
-  100% {
-    transform: none;
-  }
-  30% {
-    transform: translate3d(0, -3px, 0);
-  }
-}
-@keyframes step-1 {
-  0%, 15% { opacity: 1; }
-  22%, 90% { opacity: 0.4; }
-  100% { opacity: 1; }
-}
-@keyframes step-2 {
-  0%, 15% { opacity: 0.4; }
-  22%, 66% { opacity: 1; }
-  73%, 90% { opacity: 0.4; }
-  100% { opacity: 1; }
-}
-@keyframes step-3 {
-  0%, 66% { opacity: 0.4; }
-  73%, 100% { opacity: 1; }
-}
-@keyframes dot-1 {
-  0%, 15% { opacity: 1; }
-  22%, 100% { opacity: 0; }
-}
-@keyframes dot-2 {
-  0%, 15% { opacity: 0; }
-  22%, 66% { opacity: 1; }
-  73%, 100% { opacity: 0; }
-}
-@keyframes dot-3 {
-  0%, 66% { opacity: 0; }
-  73%, 90% { opacity: 1; }
-  100% { opacity: 0; }
-}
-
-/* Before the play: messages hidden (the noscript style in the layout shows them). */
-.chat:not([data-play]) .chat-anim {
-  opacity: 0;
-}
-.chat-typing {
-  opacity: 0;
-}
-.chat[data-play] .chat-out {
-  animation: chat-in 0.45s var(--ease-out-soft) 0.6s both;
-}
-.chat[data-play] .chat-typing {
-  animation: chat-typing 1.1s ease 1.25s both;
-}
-.chat[data-play] .chat-dot {
-  animation: chat-dot 0.6s ease-in-out 1.35s 2;
-}
-.chat[data-play] .chat-dot:nth-child(2) {
-  animation-delay: 1.45s;
-}
-.chat[data-play] .chat-dot:nth-child(3) {
-  animation-delay: 1.55s;
-}
-.chat[data-play] .chat-read {
-  animation: chat-fade 0.3s ease 2.2s both;
-}
-.chat[data-play] .chat-reply {
-  animation: chat-in 0.45s var(--ease-out-soft) 2.35s both;
-}
-#commander:has(.chat[data-play]) .chat-step-1 {
-  animation: step-1 3.4s ease both;
-}
-#commander:has(.chat[data-play]) .chat-step-2 {
-  animation: step-2 3.4s ease both;
-}
-#commander:has(.chat[data-play]) .chat-step-3 {
-  animation: step-3 3.4s ease both;
-}
-#commander:has(.chat[data-play]) .chat-step-1 .chat-step-dot {
-  animation: dot-1 3.4s ease both;
-}
-#commander:has(.chat[data-play]) .chat-step-2 .chat-step-dot {
-  animation: dot-2 3.4s ease both;
-}
-#commander:has(.chat[data-play]) .chat-step-3 .chat-step-dot {
-  animation: dot-3 3.4s ease both;
-}
-
-/* Reduced motion: the whole conversation at once, no typing, no highlight. */
-@media (prefers-reduced-motion: reduce) {
-  .chat .chat-anim,
-  .chat:not([data-play]) .chat-anim {
-    opacity: 1;
-    animation: none !important;
-  }
-  .chat .chat-typing,
-  .chat:not([data-play]) .chat-typing {
-    opacity: 0;
-  }
-  #commander .chat-step,
-  #commander .chat-step-dot {
-    animation: none !important;
-  }
+.nav-link[aria-current] {
+  color: var(--color-orange-light);
 }

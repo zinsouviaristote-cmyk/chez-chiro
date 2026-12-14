@@ -3,109 +3,89 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import logoReversed from "@/assets/images/logo-reversed.png";
-import { BRAND, EMAIL, HOURS, NAV, PHONES, SOCIALS } from "@/lib/site";
+import logoWhite from "@/assets/images/logo-white.png";
+import { BRAND, NAV, SOCIALS } from "@/lib/site";
 import { callLink, orderLink } from "@/lib/whatsapp";
-import { FacebookIcon, InstagramIcon, TikTokIcon, WhatsAppIcon } from "./icons";
 
-const socials = [
-  { href: SOCIALS.tiktok.url, label: "TikTok", Icon: TikTokIcon },
-  { href: SOCIALS.facebook.url, label: "Facebook", Icon: FacebookIcon },
-  { href: SOCIALS.instagram.url, label: "Instagram", Icon: InstagramIcon },
-  { href: SOCIALS.whatsappChannel.url, label: "la chaîne WhatsApp", Icon: WhatsAppIcon },
+type FooterLink = { href: string; label: string; external?: boolean };
+
+const columns: { label: string; links: FooterLink[] }[] = [
+  {
+    label: "Le site",
+    links: [...NAV.map((n) => ({ href: n.href, label: n.label })), { href: "/menu", label: "La carte" }],
+  },
+  {
+    label: "Contact",
+    links: [
+      { href: orderLink(), label: "WhatsApp", external: true },
+      { href: callLink, label: "Appeler" },
+    ],
+  },
+  {
+    label: "Suivre",
+    links: [
+      { href: SOCIALS.tiktok.url, label: "TikTok", external: true },
+      { href: SOCIALS.facebook.url, label: "Facebook", external: true },
+    ],
+  },
 ];
 
+const linkClass =
+  "inline-flex min-h-11 items-center text-[0.9375rem] text-white/80 transition-colors duration-200 hover:text-orange-light";
+
+/**
+ * R2 anthracite footer, simpler: the white logo (112 / 128px tall) on the
+ * top line of three link columns (the sections + La carte, contact, follow),
+ * no underlines, then the © line. The practical facts (address, hours,
+ * numbers) live once, in « Nous trouver », above.
+ */
 export function SiteFooter() {
   const pathname = usePathname();
-
-  const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (pathname === "/") {
-      e.preventDefault();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
+  const onLogo = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (pathname !== "/") return;
+    e.preventDefault();
+    window.history.replaceState(window.history.state, "", "/");
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   };
 
   return (
-    <footer className="bg-brown text-cream">
-      <div className="container-site grid gap-12 py-16 md:grid-cols-12 md:py-20">
-        <div className="md:col-span-4">
-          <Link href="/" aria-label="Chez Chiro — accueil" onClick={handleLogoClick}>
-            <Image src={logoReversed} alt="Restaurant Chez Chiro" sizes="180px" className="h-16 w-auto" />
+    <footer className="bg-anthracite text-white">
+      <div className="container-site grid grid-cols-2 gap-x-8 gap-y-10 pt-14 pb-10 lg:grid-cols-12 lg:pt-20">
+        <div className="col-span-2 lg:col-span-5">
+          <Link href="/" onClick={onLogo} aria-label="Chez Chiro, retour à l'accueil" className="inline-block">
+            <Image src={logoWhite} alt="Restaurant Chez Chiro" sizes="(min-width: 1024px) 240px, 210px" className="h-28 w-auto lg:h-32" />
           </Link>
-          <p className="mt-6 max-w-xs text-[0.9375rem] leading-relaxed text-cream/70">
-            Cuisine béninoise faite maison, livrée à Cotonou et à Abomey-Calavi. Commandez sur WhatsApp, payez à la livraison.
-          </p>
-          <ul className="mt-7 flex gap-2.5">
-            {socials.map(({ href, label, Icon }) => (
-              <li key={label}>
-                <a
-                  href={href}
-                  target="_blank"
-                  rel="noopener"
-                  aria-label={`Chez Chiro sur ${label}`}
-                  className="grid size-11 place-items-center rounded-full border border-cream/20 text-cream transition duration-300 hover:-translate-y-0.5 hover:border-orange hover:bg-orange hover:text-white"
-                >
-                  <Icon size={19} />
-                </a>
-              </li>
-            ))}
-          </ul>
         </div>
-
-        <div className="grid gap-10 sm:grid-cols-3 md:col-span-8">
-          <div>
-            <h2 className="eyebrow text-orange">Commander</h2>
-            <ul className="mt-5 space-y-3 text-[0.9375rem] max-md:mt-3 max-md:space-y-0">
-              <li>
-                <a href={orderLink()} target="_blank" rel="noopener" className="link-underline max-md:inline-flex max-md:min-h-11 max-md:items-center">
-                  WhatsApp · {PHONES.whatsapp.display}
-                </a>
-              </li>
-              <li>
-                <a href={callLink} className="link-underline max-md:inline-flex max-md:min-h-11 max-md:items-center">
-                  Appel · {PHONES.call.display}
-                </a>
-              </li>
-              <li>
-                <a href={`mailto:${EMAIL}`} className="link-underline max-md:inline-flex max-md:min-h-11 max-md:items-center">
-                  {EMAIL}
-                </a>
-              </li>
-            </ul>
-          </div>
-          <div>
-            <h2 className="eyebrow text-orange">Horaires</h2>
-            <ul className="mt-5 space-y-3 text-[0.9375rem]">
-              <li>
-                {HOURS.days}, {HOURS.open}
-              </li>
-              <li>{HOURS.delivery}</li>
-              <li>Paiement à la livraison</li>
-            </ul>
-          </div>
-          <div>
-            <h2 className="eyebrow text-orange">Liens rapides</h2>
-            <nav aria-label="Pied de page" className="mt-5">
-              <ul className="space-y-2 text-[0.9375rem] text-cream/70 max-md:space-y-0">
-                {NAV.map((item) => (
-                  <li key={item.href}>
-                    <Link href={item.href} className="link-underline hover:text-cream max-md:inline-flex max-md:min-h-11 max-md:min-w-11 max-md:items-center">
-                      {item.label}
+        {columns.map((col, i) => (
+          <nav
+            key={col.label}
+            aria-label={col.label}
+            className={i === 0 ? "row-span-2 lg:row-span-1 lg:col-span-3 lg:col-start-6" : "lg:col-span-2"}
+          >
+            <p className="mono text-white/55">{col.label}</p>
+            <ul className="mt-2">
+              {col.links.map((l) => (
+                <li key={l.label}>
+                  {l.external || l.href.startsWith("tel:") ? (
+                    <a href={l.href} {...(l.external ? { target: "_blank", rel: "noopener" } : {})} className={linkClass}>
+                      {l.label}
+                    </a>
+                  ) : (
+                    <Link href={l.href} className={linkClass}>
+                      {l.label}
                     </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          </div>
-        </div>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
       </div>
-      <div className="border-t border-cream/10">
-        <div className="container-site flex flex-col gap-2 py-6 text-[0.8125rem] text-cream/55 sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © 2026 {BRAND.legalName} · RCCM {BRAND.rccm}
-          </p>
-          <p>Prix en FCFA, à titre indicatif. Le total vous est confirmé à la commande.</p>
-        </div>
+      <div className="container-site">
+        <p className="flex flex-col gap-1 border-t border-white/10 py-6 text-[0.8125rem] text-white/55 sm:flex-row sm:justify-between">
+          <span>© 2026 {BRAND.fullName} · Calavi Tankpè</span>
+          <span>RCCM {BRAND.rccm}</span>
+        </p>
       </div>
     </footer>
   );

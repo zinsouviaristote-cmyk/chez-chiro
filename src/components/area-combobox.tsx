@@ -114,7 +114,7 @@ export function AreaCombobox({
           }}
           onBlur={() => setOpen(false)}
           onKeyDown={onKeyDown}
-          className="h-14 w-full rounded-lg border border-ink/25 bg-cream pl-12 pr-12 text-body text-ink outline-none transition-colors duration-200 placeholder:text-ink-soft/80 hover:border-ink/50 focus:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange aria-[invalid=true]:border-orange-deep"
+          className="h-14 w-full rounded-full border border-transparent bg-mist pl-12 pr-12 text-body text-ink outline-none transition-colors duration-200 placeholder:text-ink-soft/80 hover:border-ink/30 focus:border-ink focus:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange aria-[invalid=true]:border-orange-deep"
         />
         {value && (
           <button
@@ -123,7 +123,7 @@ export function AreaCombobox({
               onValueChange("");
               inputRef.current?.focus();
             }}
-            className="absolute right-1 top-7 grid size-11 -translate-y-1/2 place-items-center rounded-lg text-ink-soft transition-colors hover:text-ink"
+            className="absolute right-1.5 top-7 grid size-11 -translate-y-1/2 place-items-center rounded-full text-ink-soft transition-colors hover:text-ink"
             aria-label="Effacer le quartier"
           >
             <CloseIcon size={18} />

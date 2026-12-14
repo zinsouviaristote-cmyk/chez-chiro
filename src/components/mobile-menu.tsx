@@ -1,38 +1,41 @@
 "use client";
 
-// Mobile navigation panel: slides in from the right over a brown overlay.
-// Code-split: loaded on idle by <SiteHeader />, so Motion never weighs on the first paint.
+// Mobile navigation panel on anthracite (the header's colour), sliding in from the right over a dim
+// overlay. Code-split: loaded on idle by <SiteHeader />, so Motion never
+// weighs on the first paint.
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, LazyMotion, domAnimation, m, useReducedMotion } from "motion/react";
 import { useEffect, useRef } from "react";
-import logo from "@/assets/images/logo.png";
-import { HOURS, LOCATION, NAV } from "@/lib/site";
+import logoWhite from "@/assets/images/logo-white.png";
+import { HOURS, LOCATION, NAV, PHONES } from "@/lib/site";
 import { callLink, orderLink } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
-import { ChevronRightIcon, ClockIcon, CloseIcon, MapPinIcon, PhoneIcon, WhatsAppIcon } from "./icons";
+import { CloseIcon, WhatsAppIcon } from "./icons";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 type Props = {
   open: boolean;
   onClose: () => void;
-  /** NAV href of what's on screen when the panel opened (highlighted). */
+  /** Section id on screen when the panel opened ("menu" on /menu). */
   current: string | null;
 };
 
 export default function MobileMenu({ open, onClose, current }: Props) {
   const reduce = useReducedMotion();
   const panelRef = useRef<HTMLDivElement>(null);
-  const transition = { duration: reduce ? 0 : 0.22, ease: EASE };
+  const transition = { duration: reduce ? 0 : 0.28, ease: EASE };
 
-  // While open: page scroll locked, Escape closes, Tab stays inside the panel,
-  // and focus goes back to the menu button on close.
+  // While open: page scroll locked, Escape closes, Tab stays inside the
+  // panel, and focus goes back to the menu button on close.
   useEffect(() => {
     if (!open) return;
     const root = document.documentElement;
     const opener = document.activeElement as HTMLElement | null;
+    const gap = window.innerWidth - root.clientWidth;
     root.style.overflow = "hidden";
+    if (gap > 0) root.style.paddingRight = `${gap}px`;
 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") return onClose();
@@ -51,12 +54,14 @@ export default function MobileMenu({ open, onClose, current }: Props) {
     window.addEventListener("keydown", onKey);
     return () => {
       root.style.overflow = "";
+      root.style.paddingRight = "";
       window.removeEventListener("keydown", onKey);
       opener?.focus({ preventScroll: true });
     };
   }, [open, onClose]);
 
-  // `m` + LazyMotion: a smaller Motion bundle (shared with TextLoop).
+  const links = [...NAV.map((n) => ({ ...n, id: n.href.split("#")[1] })), { href: "/menu", label: "La carte", id: "menu" }];
+
   return (
     <LazyMotion features={domAnimation}>
       <AnimatePresence>
@@ -65,7 +70,7 @@ export default function MobileMenu({ open, onClose, current }: Props) {
             <m.div
               aria-hidden
               onClick={onClose}
-              className="fixed inset-0 z-[60] bg-brown/55"
+              className="fixed inset-0 z-[60] bg-night/60"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -77,20 +82,20 @@ export default function MobileMenu({ open, onClose, current }: Props) {
               role="dialog"
               aria-modal="true"
               aria-label="Menu"
-              className="fixed inset-y-0 right-0 z-[60] flex w-[calc(100%-3.5rem)] max-w-sm flex-col bg-cream text-ink"
+              className="fixed inset-y-0 right-0 z-[60] flex w-full flex-col bg-anthracite text-white sm:w-[calc(100%-3rem)] sm:max-w-sm"
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={transition}
             >
-              {/* Same row as the header: logo at its normal size, the button where the menu button was */}
-              <div className="flex h-[4.5rem] shrink-0 items-center justify-between border-b border-line pl-6 pr-4">
-                <Image src={logo} alt="Restaurant Chez Chiro" sizes="120px" className="h-11 w-auto" />
+              {/* Same row as the header: the logo, the button where the menu button was */}
+              <div className="flex h-[var(--hh)] shrink-0 items-center justify-between border-b border-white/10 pl-5 pr-2.5 sm:pl-8 sm:pr-5">
+                <Image src={logoWhite} alt="Restaurant Chez Chiro" sizes="96px" className="h-9 w-auto" />
                 <button
                   type="button"
                   onClick={onClose}
                   autoFocus
-                  className="grid size-11 place-items-center rounded-full text-brown transition hover:bg-surface"
+                  className="grid size-11 place-items-center rounded-full transition-colors hover:bg-white/10"
                   aria-label="Fermer le menu"
                 >
                   <CloseIcon size={24} />
@@ -99,9 +104,9 @@ export default function MobileMenu({ open, onClose, current }: Props) {
 
               <div className="flex-1 overflow-y-auto overscroll-contain">
                 <nav aria-label="Navigation mobile">
-                  <ul className="divide-y divide-line border-b border-line">
-                    {NAV.map((item) => {
-                      const active = item.href === current;
+                  <ul className="divide-y divide-white/10 border-b border-white/10">
+                    {links.map((item) => {
+                      const active = item.id === current;
                       return (
                         <li key={item.href}>
                           <Link
@@ -109,14 +114,12 @@ export default function MobileMenu({ open, onClose, current }: Props) {
                             onClick={onClose}
                             aria-current={active ? "location" : undefined}
                             className={cn(
-                              "relative flex min-h-[3.25rem] items-center justify-between gap-4 px-6 py-3 text-[1.3125rem] font-semibold leading-tight text-ink transition-colors duration-200",
-                              active
-                                ? "bg-surface before:absolute before:inset-y-3 before:left-0 before:w-[3px] before:rounded-r-full before:bg-orange"
-                                : "hover:bg-surface",
+                              "flex min-h-14 items-center justify-between gap-4 px-5 py-3 text-[1.3125rem] font-medium leading-tight tracking-[-0.02em] transition-colors duration-200",
+                              active ? "text-orange-light" : "text-white/80 hover:text-white",
                             )}
                           >
                             {item.label}
-                            <ChevronRightIcon size={18} className={cn("shrink-0", active ? "text-orange" : "text-ink/35")} />
+                                                        {item.id === "menu" && !active && <span aria-hidden>→</span>}
                           </Link>
                         </li>
                       );
@@ -124,40 +127,25 @@ export default function MobileMenu({ open, onClose, current }: Props) {
                   </ul>
                 </nav>
 
-                <div className="space-y-3 px-6 py-6 text-small text-ink-soft">
-                  <p className="flex gap-3">
-                    <ClockIcon size={18} className="mt-0.5 shrink-0 text-ink" />
-                    <span>
-                      <span className="block font-bold text-ink">
-                        {HOURS.days}, {HOURS.open}
-                      </span>
-                      {HOURS.delivery}
-                    </span>
-                  </p>
-                  <p className="flex gap-3">
-                    <MapPinIcon size={18} className="mt-0.5 shrink-0 text-ink" />
-                    <span>
-                      <span className="block font-bold text-ink">{LOCATION.label}</span>
-                      Livraison à {LOCATION.area}
-                    </span>
-                  </p>
-                </div>
+                <dl className="grid gap-4 px-5 py-6 text-[0.875rem] leading-snug">
+                  <div>
+                    <dt className="mono text-muted-night">Horaires</dt>
+                    <dd className="mt-1 text-white">Tous les jours, {HOURS.short}</dd>
+                  </div>
+                  <div>
+                    <dt className="mono text-muted-night">Adresse</dt>
+                    <dd className="mt-1 text-white">{LOCATION.address}</dd>
+                  </div>
+                </dl>
               </div>
 
-              <div className="grid shrink-0 gap-3 px-6 pt-4 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
-                <a
-                  href={orderLink()}
-                  target="_blank"
-                  rel="noopener"
-                  className="btn btn-primary sm:w-full"
-                  aria-label="Commander sur WhatsApp"
-                >
+              <div className="grid shrink-0 gap-2 px-5 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+                <a href={orderLink()} target="_blank" rel="noopener" className="pill pill-primary pill--icon-left w-full">
                   <WhatsAppIcon size={20} />
-                  WhatsApp
+                  Écrire sur WhatsApp
                 </a>
-                <a href={callLink} className="btn btn-outline sm:w-full">
-                  <PhoneIcon size={18} />
-                  Appeler
+                <a href={callLink} className="inline-flex min-h-11 items-center justify-center text-[0.9375rem] text-muted-night hover:text-white">
+                  Appeler le {PHONES.call.display}
                 </a>
               </div>
             </m.div>

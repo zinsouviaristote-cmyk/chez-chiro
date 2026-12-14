@@ -3,14 +3,13 @@
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import "./map.css";
-import logoMark from "@/assets/images/logo-mark.png";
 import { LOCATION } from "@/lib/site";
 
 export type MapMode = "full" | "preview";
 
-// Wide enough to recognise Godomey and the main roads around the pin.
-// Same zoom for the section map and the footer preview.
-const ZOOM = 13;
+// Tankpè and the main roads around the pin (Carrefour Tankpè, the road to
+// Bakhita) stay readable.
+const ZOOM = 15;
 
 /**
  * Mounts the OpenStreetMap map (free tiles, no API key) with the Chez Chiro pin.
@@ -56,20 +55,20 @@ export function mountMap(el: HTMLElement, mode: MapMode, onOpen: () => void) {
     map.on("click", onOpen);
   }
 
-  const size = full ? 56 : 44;
   L.marker(LOCATION.coords, {
     interactive: false,
     keyboard: false,
     icon: L.divIcon({
       className: "cc-pin",
-      html: `<span class="cc-pin__badge"><img src="${logoMark.src}" alt="" width="${size - 14}" height="${size - 14}" /></span>`,
-      iconSize: [size, size + 10],
-      iconAnchor: [size / 2, size + 10],
+      html: `<span class="cc-pin__wrap"><span class="cc-pin__dot"></span><span class="cc-pin__label">Chez Chiro</span></span>`,
+      iconSize: [22, 22],
+      iconAnchor: [11, 11],
     }),
   }).addTo(map);
 
-  // The pin's tip marks the spot; shift the view so the whole pin looks centred.
-  map.panBy([0, -(size + 10) / 2], { animate: false });
+  // The label runs to the right of the pin: shift the view so pin + label
+  // look centred, the pin a little under the middle.
+  map.panBy([60, -30], { animate: false });
 
   return map;
 }

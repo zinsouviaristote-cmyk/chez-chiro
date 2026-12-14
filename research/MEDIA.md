@@ -1,4 +1,4 @@
-# Chez Chiro — media inventory (research round, 11 Dec 2026)
+# Chez Chiro — media inventory (research round, 11 Dec 2026; Facebook round R2, 15 Dec 2026)
 
 Everything below was downloaded from the restaurant's public accounts (TikTok @restauchezchiro, Facebook Restau Chez Chiro) without logging in. The files live in `research/media/`, which is kept out of git (`.gitignore`): copy the folder by hand if you need it on another machine.
 
@@ -14,6 +14,79 @@ Everything below was downloaded from the restaurant's public accounts (TikTok @r
 - Every one of the event photographer's photos carries the event's logos burned in at the top (« Restaurant Chez Chiro » and « LA MANIFESTATION », about the top 15–18 % of the frame); the portrait ones also have the event banner at the bottom. They crop to about 1620 × 880 in landscape. The clean originals exist only with the photographer: ask the owner for them (decision in BRIEF.md).
 - No video is landscape. A landscape hero loop cannot be cut from a 720-wide source (720 × 405); only the Facebook 1080p–1440p reels allow a 16:9 crop, and only clip-19 is clean enough for it.
 - Faces: guests, celebrities and hostesses appear in many files. Use a recognisable face only with the owner's written OK.
+
+## R2 Facebook round (15 Dec 2026, logged-in Chrome, read-only)
+
+Collected through Aristote's logged-in Chrome (Claude in Chrome), read-only: no reaction, comment, share, follow or message, Messenger never opened, nothing changed on the account. Photos were saved with Facebook's own « Télécharger » in the photo viewer (the extension refuses URLs with query strings, so the CDN URLs could not be passed to curl); no cookie or session was exported or reused. Reels with yt-dlp on the public reel URL, without cookies. Everything stays in `research/media/` (out of git).
+
+### Guest photos (`research/media/guests/`, 22 files)
+
+All from the Page's 4 Dec 2026 opening-day post (the event photographer's set). Facebook serves them at 1368 px on the long side at most (912 × 1368 portraits, 1368 × 912 landscapes; one at 1285 × 907 and one at 1956 × 1824). Every file carries the event logos on the top ~150 px; the portraits also the date banner on the bottom ~150 px. Source of each: `https://www.facebook.com/photo/?fbid=<fbid>` (the fbid is the second number of the file name).
+
+| fbid | Size | Subject | Used on the site (public/media/guests/) |
+|---|---|---|---|
+| 1617288556864956 | 912 × 1368 | guest in yellow at a table | invite-jaune-table (4:5, 854 × 1068) |
+| 1617289463531532 | 1368 × 912 | guest with a fresh juice | invite-jus (3:2, 1143 × 762) |
+| 1617288653531613 | 912 × 1368 | guest at the flower wall | invite-mur-fleurs |
+| 1617289846864827 | 1368 × 912 | the service at a table | invites-service |
+| 1617288880198257 | 912 × 1368 | guest with the TikTok frame and a plate | invite-tiktok-plat |
+| 1617288750198270 | 1368 × 912 | guests in the Facebook frame | invite-cadre-facebook |
+| 1617288840198261 | 912 × 1368 | guest in the TikTok frame | invite-cadre-tiktok |
+| 1617289563531522 | 1368 × 912 | guest reading the menu booklet | invite-carte |
+| 1617289150198230 | 912 × 1368 | guest in the Facebook frame | invite-cadre-facebook-2 |
+| 1617288323531646 | 1285 × 907 | women at a table | invitees-table (1080 × 720) |
+| 1617289003531578 | 912 × 1368 | guest in the TikTok frame | invite-cadre-tiktok-2 |
+| 1617288786864933 | 1368 × 912 | guests in the Instagram frame | invite-cadre-instagram |
+| 1617289373531541 | 912 × 1368 | guest in the TikTok frame | invite-cadre-tiktok-3 |
+| 1617290606864751 | 1956 × 1824 | guest in sky blue in the room | invite-bar (1259 × 1574) |
+| 1617288433531635, 1617288470198298 | 912 × 1368 | two speeches at the microphone at the entrance | not used (speeches, not guests at table) |
+| 1617288510198294, 1617288603531618, 1617289710198174 | 1368 × 912 | guests at tables, a hostess serving | not used (heads under the logos: no clean crop) |
+| 1617288703531608, 1617289260198219 | 912 × 1368 | Instagram frame, TikTok frame | not used (repeats of frames already shown) |
+| 1617289083531570 | 912 × 1368 | guest with a handbag | not used (no table, no frame) |
+
+**Honest note on size:** once the logos and the banner are cropped out, the portraits are 854 × 1068 and the landscapes 1143 × 762, under the 1080 px long-side bar for the portraits. They are shown at 200–320 px tall on the site (sharp at 2×), never large. The clean originals are with the photographer (owner-confirm list).
+
+### Venue, team and dish photos (`research/media/facebook/`)
+
+Nothing new: since 1 Dec 2026 the Page posted no venue-only, team or dish photo (only the opening-day guest set above, flyers and the reels below). **No menu booklet photo** was found (`facebook/menu/` stays empty); the booklet appears only in passing in reels and in invite-carte.
+
+### Reels (`research/media/facebook/reels/`, 33 files, info JSON in `reels/meta/`)
+
+URL: `https://www.facebook.com/reel/<id>`. Sizes are what Facebook served without login.
+
+| Date | Reel id | Size | Length | Subject (from the caption) | Use |
+|---|---|---|---|---|---|
+| 2026-12-02 | 1181520258144274 | 1088 × 1936 | 29 s | the Azétor Gbèdé announced for the opening | none (event, past) |
+| 2026-12-03 | 1710342033957255 | 1088 × 1936 | 47 s | Bobo Wê announces his concert | none (event, past) |
+| 2026-12-04 | 2034640794122744 | 576 × 1024 | 60 s | « Il y a des choses qu'on ne peut pas vous faire ressentir à travers un écran » | none |
+| 2026-12-04 | 2444228406326589 | 720 × 1280 | 33 s | the hostesses ready at the entrance | none (faces) |
+| 2026-12-05 | 1568231978660570 | 720 × 1280 | 65 s | « Ce restaurant, on l'a ouvert pour vous » : pergola lounge (« Facebook zone »), « Instagram zone » door, the orange velvet room at 50–64 s, no overlay | **salle-rdc loop** (52–57.5 s) |
+| 2026-12-05 | 2218135272413235 | 720 × 1280 | 52 s | the rooftop at dusk set for the Grand Banquet royal (« TikTok zone ») | **rooftop-soir loop** (39.5–45.5 s) |
+| 2026-12-05 | 1704035114846067 | 576 × 1024 | 67 s | Banquet royal, guests in costume | none |
+| 2026-12-05 | 1869080874289402 | 720 × 1280 | 47 s | « Vous nous avez déjà offert de si beaux moments » | none |
+| 2026-12-05 | 2647267635791491 | 720 × 1280 | 36 s | « En famille, entre amis ou solo » | reserve |
+| 2026-12-05 | 30450618954538702 | 720 × 1280 | 44 s | Saturday-night atmosphere | none |
+| 2026-12-05 | 3126872264328826 | 576 × 1024 | 249 s | Banquet royal opening | none |
+| 2026-12-06 | 1029741499472024, 1177562658554391, 1491221719601802, 1667946908406806, 1678881327117155, 1730015245380691, 1885019069583992, 2284731678756665, 29382976581329490, 29488062274178499, 3012678232429542, 3026313701037978, 930414680060627 | 576–720 wide | 22–174 s | the Banquet royal and its thank-yous (crowd, costumes, show, tables) | none (event, faces, 576 px) |
+| 2026-12-07 | 1131107969540754, 1150988264566389, 1189232790311531, 1303298715331586, 2936888916692280 | 576–720 wide | 23–104 s | Bobo Wê's concert, Vano Baby, recap | none (event) |
+| 2026-12-08 | 1171559912237026 | 720 × 1280 | 59 s | recap of the weekend | none |
+| 2026-12-11 | 4738055166409760 | 720 × 1280 | 79 s | « On vous attend ! » : brochettes and the address line | reserve (dish frames) |
+| 2026-12-14 | 1174356471598200 | 720 × 1280 | 56 s | « Du déjeuner au dîner » : a creamy dish, the room by day | reserve (dish frames) |
+| 2026-12-14 | 1496562915955903 | 720 × 1280 | 30 s | guests in blue celebrating in the orange room | none (faces) |
+
+Five reels found on the Page's Reels tab were **not** Chez Chiro's (other uploaders) and were deleted after download: 1737874921237736, 3022927178060566, 1333111608953405, 4549431561945282, 995131643662242.
+
+### « À propos » vs research/BRIEF.md
+
+| Field | Facebook « À propos » | BRIEF / captions | Action |
+|---|---|---|---|
+| Address | « En ligne, Cotonou, Benin » | Calavi Tankpè, après le bar Parana en allant vers l'école Bakhita (reel captions, 11 Dec) | FB field is outdated: owner to update it |
+| Hours | none listed | « 8h à 02h en semaine, jusqu'à 05h le week-end » (captions) | owner to add them on FB |
+| Phone | 56 49 99 82 (8 digits) | +229 01 56 49 99 82 (WhatsApp), +229 01 60 40 83 24 (calls) | unchanged on the site |
+| Third number | 01 97 25 96 23 on the cover and the opening flyer | not on the site | owner-confirm |
+| Services | dine-in, outdoor seating, pickup | + delivery | consistent |
+| Links | chezchiro.com, a WhatsApp channel | — | — |
+| Recommendations | 90 % recommend (9 reviews) | Google 4,4 / 58 avis on the site | not shown (Google is the reference) |
 
 ## Clips (`research/media/clips/`)
 

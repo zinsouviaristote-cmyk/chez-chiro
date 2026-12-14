@@ -1,7 +1,7 @@
 import Image from "next/image";
-import bannerImg from "@/assets/images/hero-ia-desktop.jpg";
+import bannerImg from "@/assets/images/hero-poulet-desktop.jpg";
 import logoMark from "@/assets/images/logo-mark.png";
-import { DELIVERY_ZONES, GOOGLE } from "@/lib/site";
+import { DELIVERY_ZONES, GOOGLE, HOURS } from "@/lib/site";
 import { formatFcfa } from "@/lib/utils";
 import { StarIcon } from "../icons";
 import { MenuSearch } from "./menu-search";
@@ -20,20 +20,20 @@ export function StoreHeader() {
       <span className="sr-only">sur 5 </span>({GOOGLE.count} avis Google)
     </>
   );
-  const meta = [rating, `Livraison à partir de ${formatFcfa(minDelivery)}`, "9h–20h", "Paiement à la livraison"];
+  const meta = [rating, `Livraison à partir de ${formatFcfa(minDelivery)}`, HOURS.short, "Paiement à la livraison"];
   return (
     <section data-hero aria-labelledby="menu-title" className="pb-6 md:pb-8 md:pt-6">
       <div className="mx-auto max-w-[calc(1200px+4rem)] md:px-8">
         <div className="relative h-44 overflow-hidden bg-brown sm:h-56 md:h-72 md:rounded-lg">
           <Image
             src={bannerImg}
-            alt="Plateau de poulet bicyclette braisé garni de tomates, d'oignons et de piment vert, avec poisson braisé, alloco et piment"
+            alt="Poulet bicyclette braisé garni de rondelles de tomate, d'oignon et de piment vert"
             fill
             priority
             fetchPriority="high"
             quality={60}
             sizes="(min-width: 1264px) 1200px, 100vw"
-            className="object-cover object-[50%_45%]"
+            className="object-cover object-[50%_50%]"
           />
         </div>
       </div>

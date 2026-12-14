@@ -1,198 +1,169 @@
-# Chez Chiro — Design system (V2)
+# Chez Chiro — Design system (R2, 15 Dec 2026; R1, 14 Dec 2026)
 
-> Uber's structure and type logic, Chez Chiro's colours.
+> « Du virtuel au réel » : the restaurant that two million people watched on their phones now has a room. The site carries that move from the vertical phone screen to the real place, night and day, dark bands and white rooms.
 
-**Source:** Uber's design system (Refero style "Uber"), checked against uber.com (19 Oct 2026: H1 52px/64px weight 700, H2 36px/44px weight 700, body 16px/24px, letter-spacing normal). We take its typography and structural rules. We keep Chez Chiro's colours and logo.
+**R2 in one paragraph.** Aristote kept six R1 sections as they are (L'histoire, la galerie, Réserver, L'ouverture, « Nous trouver » and, lightly adjusted, La cuisine) and asked for the rest anew: a header that never hides, one full-bleed hero, **orange used as a surface** (three bands), a new guests section, side-by-side levels, wider reviews, an orange closing band and a simpler footer. The tokens, type and components below are unchanged unless marked R2.
 
-**Theme:** light. Cream canvas, one soft surface, brown for dark bands.
+**Case 2.** The logo and the two colours of the brand are kept: orange `#E7641B` and anthracite `#272928`, measured on the façade, the velvet chairs and the uniforms (research/BRIEF.md §8). The October cream and brown were ours, taken from an event poster: dropped. Typography and structure come from the four references below. The neon script « Chez Chiro » is not rebuilt as a font: it appears only in their photos and clips.
 
-The page should feel calm, direct and useful: big, bold, left-aligned headlines; real food photos; flat surfaces; one clear action per block (order on WhatsApp). Nothing decorative. If an element does not help someone choose a dish or place an order, it goes.
+**References** (`reference-design/`, used as inspiration, never as templates; none of their names, logos, imagery or colours):
 
----
-
-## 1. Colours
-
-| Token | Value | Role | Uber equivalent |
-|---|---|---|---|
-| `--color-orange` | `#E7641B` | Primary action: the "Commander sur WhatsApp" button, active states. Never body text on cream (3.2:1). | Uber black button |
-| `--color-brown` | `#311408` | Dark surfaces: dark bands, footer, announcement bar, mobile sticky bar, hero overlay. Secondary button fill. | Black `#000000` surfaces |
-| `--color-ink` | `#272928` | Text: headings and body. | `#000000` text |
-| `--color-ink-soft` | `#5C5A55` | Secondary text, captions, metadata. Anthracite lightened; 6.6:1 on cream. | `#4B4B4B` / `#5E5E5E` |
-| `--color-cream` | `#FDFBF1` | Page canvas. | `#FFFFFF` |
-| `--color-surface` | `#F5F1E3` | The one soft surface: cards, alternating bands, table headers. Derived from the cream (same hue, darker, less saturated). | `#F6F6F6` |
-| `--color-line` | `#E3DDCD` | 1px hairlines on cream and on the soft surface. | `#E2E2E2` |
-| `--color-spark` | `#F2730D` | Small highlights only: rating stars, a dot. One text exception: the rotating word of the hero headline (display size on the brown overlay, 5.8:1). Never body text, never a fill larger than an icon. | — |
-
-On brown surfaces: text is cream (`#FDFBF1`), secondary text cream at 72%, hairlines cream at 15%.
-
-**Depth comes from surface steps, never from shadows:** cream → soft surface → brown. A card on cream is soft surface; a card on soft surface is cream; a band that must stand out is brown.
-
----
-
-## 2. Typography
-
-### Family
-
-**Figtree** (Google Fonts, OFL, variable 300–900), loaded once through `next/font/google`, used for everything. One family, no second font.
-
-Why Figtree: Uber Move (headlines) and Uber Move Text (body) are proprietary. We compared Inter Tight, Plus Jakarta Sans and Figtree on the hero headline, a section heading and a menu line, and against uber.com's own "Go anywhere" (52px bold):
-
-| Font | "Go anywhere" (Uber Move: 318px) | "Explore what you can do with Uber" (Uber Move: 566px) | Shapes |
-|---|---|---|---|
-| **Figtree** | **318px** | 579px | Round geometric bowls (G, o, c, e), double-storey a, straight-tailed y, open apertures: the same skeleton as Uber Move. |
-| Inter Tight | 316px | 569px | Width matches, but the letters are narrower, squarer grotesque shapes, tighter apertures. Reads "tech UI", not Uber Move. |
-| Plus Jakarta Sans | 336px | 601px | Wider and taller x-height, more stylised (g, y, rounded joins). Clearly further away. |
-
-No serif. No italics in headings, no "accent word in another style" pattern.
-
-### Rules
-
-- Sentence case everywhere ("Commander sur WhatsApp", not "Commander Sur WhatsApp").
-- Letter-spacing normal. Slightly negative only at display sizes (−0.02em at 40–72px).
-- Left-aligned. Body copy is never centred.
-- Uppercase only for very short labels: badges, table headers, footer column labels. No uppercase eyebrow above section headings.
-- Copy: short, concrete, confident French. Headlines say something specific about Chez Chiro, never a slogan. No rhetorical questions, no emoji in headings.
-- Where facts appear: phone numbers only in the header, section 7 and the footer. Google rating only in the hero proof bar and section 6. TikTok audience and Barbecue d'Or in the hero proof bar and section 4. Nothing else is repeated.
-- Weights: 400 body, 500 subheadings, 700 headings, buttons and prices.
-- `text-wrap: balance` on headings, `text-wrap: pretty` on paragraphs.
-- Numbers in tables and prices use tabular figures.
-
-### Scale (mobile → desktop)
-
-| Role | Utility | Size | Weight | Line height | Letter spacing |
-|---|---|---|---|---|---|
-| Hero display | `text-display` | 40 → 72px (fluid) | 700 | 1.08 | −0.02em |
-| Section heading | `text-heading` | 30 → 36px | 700 | 1.22 | −0.01em |
-| Heading small | `text-heading-sm` | 24px | 700 | 1.33 | normal |
-| Subheading | `text-subheading` | 18px | 500 | 1.33 | normal |
-| Body | `text-body` | 16px | 400 | 1.5 | normal |
-| Small | `text-small` | 14px | 400 | 1.5 | normal |
-| Caption | `text-caption` | 12px | 400 | 1.67 | normal |
-
----
-
-## 3. Shape, depth, spacing
-
-- **Radius 8px** (`rounded-lg`) for cards, images, inputs and standard buttons. Badges 4px.
-- **Pill shape** only for the header CTAs and for toggles / tabs.
-- **No shadows, no gradients, no glows, no decorative circles, no rotated elements.** Depth = surface steps + 1px hairlines.
-- **Spacing:** 4px base unit. Scale 4, 8, 12, 16, 20, 24, 28, 32, 36, 48, 64.
-  - Section padding: 64px mobile, 96px desktop (`.section`).
-  - Card padding 24px. Element gap 16px.
-  - Max content width 1200px. Side gutter 16px (mobile), 24px (≥640px), 32px (≥768px).
-- **Icons:** solid, single-colour glyphs (fill `currentColor`), 16–24px. Brand logos (WhatsApp, TikTok, Facebook, Instagram) also solid. The Google "G" keeps its four colours.
-
----
-
-## 4. Components
-
-### Buttons
-
-| Variant | Class | Look |
+| Reference | What we take | What we leave |
 |---|---|---|
-| Primary | `btn btn-primary` | Orange `#E7641B`, **white** text, bold, **19px minimum** (white on this orange is 3.4:1, so labels must qualify as WCAG large text: ≥18.66px bold). 56px tall, 8px radius. Hover: darker orange (a 12% brown layer fades in; `#CF5310`-ish, 4.3:1). |
-| Secondary (dark) | `btn btn-secondary` | Brown fill, white text, bold. Hover: slightly lighter. |
-| Secondary (outline) | `btn btn-outline` | 1px anthracite outline, anthracite text. Hover: soft-surface fill. |
-| Outline on dark | `btn btn-outline-light` | 1px cream outline at 60%, white text. Used on the hero photo and brown bands. |
-| Small | `btn-sm` | 44px tall, 15px, inline width. For rows inside lists only (never orange). |
+| **Krea** | Centred hero headline over full-bleed media, tight negative tracking, pill buttons, hovers as clean colour shifts | Uppercase eyebrows, its blue/violet accents, gradient tiles |
+| **Morphic** | Two-tone headlines (line 1 full colour, line 2 muted), the borderless two-row media showcase, horizontal card rows with round arrow buttons, ~96px section gaps, ~10px media radius | Its 7px buttons (we use pills), its two-column hero (our hero is centred, as Krea's), its violet |
+| **Wonder** | The rhythm of full-bleed dark bands against light sections; small mono labels for practical facts only (hours, levels, dates, prices), never as eyebrows | Its bone ground #F7F6F5 (we use pure white), its 64px section gap, Martian Mono, its 4px images |
+| **Circle** | A clean white UI panel with 1px hairlines, pill controls (tabs, inputs, chips) and a whisper shadow, crisp against the page: our booking panel | Its 32px panels on dark, product screenshots, its blue |
 
-- Full-width on mobile (< 640px), auto width above.
-- Icons inside buttons: 20px, 10px gap, before the label.
-- Press: scale 0.98. No lift, no shadow.
-- Header CTAs keep their pill shape (the only pill buttons on the site), with 19px labels like every orange button.
+**Corrections to the brief's reference lock** (read in the files): Morphic's buttons are 7px rectangles, not pills, and its hero is two-column; Krea's cards are 8px; Wonder's light ground is bone #F7F6F5 and its gap 64px; Circle's panel radius is 24px with a 1px #E4E7EB border and `rgba(169,169,169,.08)` shadow. We keep: pills everywhere for actions and controls (Krea + Circle), 10px media and 16px cards (Morphic), 24px panel (Circle), 96px desktop gaps (Morphic + Krea), pure white light sections.
 
-### Links
-
-Bold, anthracite, arrow glyph after the label. Underline grows on hover (1–2px, 200ms). The arrow moves 3px right.
-
-### Proof bar
-
-A row of 4 static facts along the bottom edge of the hero, separated by 1px hairlines (cream 20% on the photo). Each cell: value (heading-sm, 700) + label (small, cream 80%). 2 × 2 grid on mobile, 4 columns on desktop. **Numbers never animate** (no counters on ratings).
-
-### Cards
-
-Soft surface on cream (or cream on soft surface), 8px radius, 24px padding, no border unless the card sits on the same colour (then a 1px hairline). Image on top at 8px radius. Title heading-sm, text body / small in ink-soft.
-
-### Lists and tables
-
-Rows separated by 1px hairlines. Table headers: caption size, uppercase, bold, ink-soft, on soft surface. Prices right-aligned, bold, tabular.
-
-### Tabs and toggles
-
-Pill-shaped segmented control: soft-surface track, active item = brown pill with cream text (or cream pill on soft surface). The active pill slides (motion-primitives `AnimatedBackground`).
+**Rejected outright:** violet, plum, blue, pastels; gradient buttons; aurora or radial glows; meshes; glowing hovers; squiggles; device frames; screenshots; uppercase eyebrows above headings; serif + italic accent words. Nothing from the retired October « Uber » look (Figtree, cream/brown, rotating orange word, proof bar, WhatsApp chat card, timeline).
 
 ---
 
-## 5. Motion
+## 1. Typography
 
-Quick and premium. Tools: motion-primitives components (`TextEffect`, `TextLoop`, `InView`, `AnimatedGroup`, `SlidingNumber`, `AnimatedBackground`, `Carousel`, `TransitionPanel`) and CSS.
+**Instrument Sans** (Google Fonts, OFL, variable wght 400–700, via `next/font`), for everything. **Azeret Mono** 500 for facts only.
 
-- Hovers 150–250ms. Reveals 400–700ms, easing `cubic-bezier(0.22, 1, 0.36, 1)`, 16–24px travel.
-- Animate `transform` and `opacity` only.
-- No tilt, magnetic, cursor-follow, spotlight or glow effects. No rotating seals, no marquees.
-- Never animate the Google rating or any proof number as a counter.
-- `prefers-reduced-motion`: everything static, text loops stop on the first item.
-- The hero never waits for JavaScript: its entrance is pure CSS, the LCP photo is never hidden.
-- Motion (the library) is code-split and loads once the page has settled (first interaction, or 2.5 s after load), never on the critical path.
-- Implementation in this repo:
-  - `TextLoop` and `SlidingNumber`: the motion-primitives components, on `m` + `LazyMotion`, loaded lazily.
-  - `InView` and `AnimatedGroup` (`src/components/motion/in-view.tsx`): same roles and presets ("slide", "fade"), run by CSS and one shared IntersectionObserver, so sections stay Server Components.
-  - `Carousel` (`src/components/ui/carousel.tsx`): the motion-primitives API on native scroll-snap (native swipe on phones, no animation library). Optional `autoPlay` (reviews: one card every 6 s, loops), paused on hover, focus and touch, off-screen and with reduced motion, plus a pause button.
-  - `AnimatedBackground` (`src/components/ui/animated-background.tsx`): the motion-primitives API, the active pill slides with a CSS transform.
-  - Map (`src/components/map/`): Leaflet + OpenStreetMap tiles, imported with its CSS only when the section comes within 400px of the viewport.
-- Only interactive parts are client components: TextLoop, carousels, countdown, video players, map. Sections are Server Components.
+Compared on `screenshots/r1/fonts.png` against Inter as the baseline:
 
----
+| Candidate | Verdict |
+|---|---|
+| **Instrument Sans** ✔ | Close to Inter / Suisse in proportion, with more character: a narrower, sharper « a », « t » and « f » with angled terminals, a tall x-height that stays crisp at 96px with −0.045em. Never used in this campaign. One variable file (wght axis only; the wdth axis is not loaded, −40 KB). |
+| Onest | Friendly and rounded; at display size it reads like an app UI, closer to Inter than we want. |
+| Host Grotesk | Plainer, its display weights feel generic next to the neon photos. |
+| (excluded) | Hanken Grotesk, Schibsted Grotesk, Inter Tight, Albert Sans, Geist, Figtree, Plus Jakarta Sans, Outfit, Work Sans: already used in the campaign. |
 
-## 6. Imagery
+**Mono:** Azeret Mono 500 (Google, OFL), a wide Swiss-style mono like Wonder's labels, never used before; JetBrains Mono (too technical) and IBM Plex Mono (too narrow) compared. Loaded with `preload: false` (labels are never the LCP).
 
-- Real photos only (site, Google Maps, TikTok, the owner). No stock, no AI for now (Higgsfield comes later).
-- Photos are the hero: large, full-bleed or edge-to-edge in cards, 8px radius when not full-bleed.
-- Over a photo, text sits on a flat brown overlay (no gradient scrim).
-- When a dish has no clean photo, the card is typographic (soft surface or brown), never an empty box.
-- Every image: `next/image`, AVIF/WebP, correct `sizes`. The hero photo is preloaded with high priority and art-directed (landscape crop ≥768px, portrait crop below).
+| Role | Size (390 → 1440) | Weight | Tracking | Leading |
+|---|---|---|---|---|
+| H1 (hero) | 44 → 104px, `clamp(2.75rem, 1.6rem + 5.2vw, 6.5rem)` | 600 | −0.045em | 0.98 |
+| H2 (section, two-tone) | 34 → 64px, `clamp(2.125rem, 1.5rem + 2.8vw, 4rem)` | 600 | −0.04em | 1.02 |
+| H3 (card, step) | 22 → 28px | 600 | −0.025em | 1.15 |
+| Lead | 18 → 20px | 400 | −0.005em | 1.5 |
+| Body | 16 → 17px | 400 | 0 | 1.55 |
+| Button label | 19px | 700 | −0.01em | 1 |
+| Mono fact label | 12px | 500 | +0.06em, uppercase | 1.4 |
+
+Two-tone headings: every H2 is two set lines, the first in full colour, the second muted (`#878A88` on white, `#6E7270` on night, both ≥ 3:1 as large text). Line 2 fills to full colour as the heading crosses the screen (§6).
 
 ---
 
-## 7. Homepage structure (7 sections)
+## 2. Colour roles
 
-Header and footer keep their layout and content.
+| Token | Hex | Role |
+|---|---|---|
+| `--night` | `#101211` | Dark bands (hero, Le lieu, la galerie, l'ouverture), mobile panel. Anthracite deepened (same hue, lightness 7 %) |
+| `--char` | `#1B1D1C` | Raised dark surfaces: venue index, TikTok frames |
+| `--anthracite` | `#272928` | Text on white; the footer ground; dark pills on white |
+| `--white` | `#FFFFFF` | Light sections, the booking panel |
+| `--mist` | `#F4F4F3` | Inputs, chips and segmented tracks on white; /menu soft surface |
+| `--line` | `#E6E7E6` | Hairlines on white |
+| `--line-night` | `rgb(255 255 255 / .12)` | Hairlines on night |
+| `--muted` | `#5E6260` | Secondary text on white |
+| `--muted-night` | `#A3A6A4` | Secondary text on night |
+| `--tone2` / `--tone2-night` | `#878A88` / `#6E7270` | Line 2 of the two-tone headings (large text only) |
+| `--orange` | `#E7641B` | The one accent: filled buttons, active states, the venue progress line, the map pin, large orange text on night |
+| `--orange-press` | `#C9531A` | The circle that fills a pressed / hovered orange button |
+| `--orange-light` (R2) | `#F07A35` | The current link in the anthracite header and mobile panel; footer link hover |
+| Orange as a surface (R2) | `#E7641B` | Three full-width grounds: the hero's proof band, « Ils sont passés chez Chiro », the closing band. Text on them is `--night` #101211; white only for bold text ≥ 18.7px (the second line of the two-tone titles); anthracite only for large text |
 
-| # | Section | Contents | Surface |
-|---|---|---|---|
-| 1 | **Hero + proof bar** | Full-bleed food photo, dark brown overlay, slow Ken Burns. Centred headline on three lines: "Votre" / rotating moment in spark orange, same weight, followed by a comma (`TextLoop`: déjeuner, dîner, repas de famille, repas d'équipe) / "signé Chez Chiro.", one supporting line (18px), "Commander sur WhatsApp" + "Voir la carte" (cream fill). Proof bar along the bottom edge, cells centred: 4,4/5 Google (54 avis) · 2,8 M TikTok · 562 K Facebook · Barbecue d'Or 2022. | Photo |
-| 2 | **Nos plats** | Merges "Les incontournables" (incl. Sauce Gbota Royal and Pack Banger) and the tabbed menu preview. | Cream / soft surface |
-| 3 | **Commander en 3 étapes** | Vertical timeline (choose → send the prefilled WhatsApp → pay on delivery) + CTA, next to a believable WhatsApp conversation as tall as the timeline: brown header (logo avatar, name, number; no status), cream-tinted chat, the customer’s prefilled message (light WhatsApp green, time, double check), “typing…”, the restaurant’s generic reply (step 3: total and delivery confirmed, nothing invented), an input bar whose orange send button opens WhatsApp. Plays once in view (~3.4 s, CSS) and lights up the matching step; static with reduced motion. | Soft surface |
-| 4 | **Chez Chiro sur TikTok** | Merges the TikTok videos and "Notre histoire" (10 years, Barbecue d'Or 2022). | Brown |
-| 5 | **La Manifestation** | 4, 5 & 6 Dec 2026, poster, partnerships contact. | Cream / brown |
-| 6 | **Avis** | "Ce que nos clients écrivent sur Google". Rating block (4,4 in big numerals, partial fifth star, "54 avis Google", Google logo, no distribution bars), Fely N.'s sauce gbota review in large type, then a carousel of five other 5-star reviews (autoplay, swipe). Quotes word for word. Link to all reviews on Google. | Soft surface |
-| 7 | **Infos pratiques** | Three facts in one row (hours, delivery area, payment on delivery). Leaflet map with the logo pin: a click (not a drag) opens the Google Maps listing; no scroll-wheel zoom, one-finger drag scrolls the page on phones. Delivery fees: "Votre quartier" search over every neighbourhood of the zone data, zone chips A–E, "Quartier non listé ? Demandez sur WhatsApp". Ends with a brown order block: WhatsApp (orange) + Appeler, the two numbers; the WhatsApp message includes the neighbourhood picked above. Absorbs the old final CTA. The footer shows a small static preview of the same map. | Cream |
+**Contrast (WCAG 2.x, computed):**
 
-Mobile: sticky brown bar with "Commander sur WhatsApp" + call, shown once the hero has scrolled away.
+| Pair | Ratio | Use |
+|---|---|---|
+| Anthracite on white | 14.6:1 | Text |
+| `#5E6260` on white | 6.2:1 | Secondary text |
+| `#878A88` on white | 3.5:1 | Two-tone line 2 (≥ 34px only) |
+| White on night | 18.8:1 | Text |
+| `#A3A6A4` on night | 7.7:1 | Secondary text |
+| `#6E7270` on night | 3.9:1 | Two-tone line 2 (≥ 34px only) |
+| White on orange | 3.4:1 | Button labels only, bold 19px (WCAG large text) |
+| White on `#C9531A` | 4.4:1 | Hover / pressed fill |
+| Orange on night | 5.6:1 | Small orange text allowed on night only |
+| Orange on white | 3.4:1 | Never small text: on white, orange only for buttons and large text; prices and links stay anthracite |
+| `#101211` on orange (R2) | 5.6:1 | All text on the orange grounds |
+| Anthracite on orange (R2) | 4.3:1 | Large text only |
+| White on orange (R2) | 3.4:1 | Bold ≥ 18.7px only (title line 2) |
+| `#F07A35` on anthracite (R2) | 5.3:1 | Current header link |
+| White on `#101211` pill (R2) | 18.8:1 | The WhatsApp pill on the closing band |
+| White hero text over the loops under a 62 % night tint | ≥ 5.5:1 against the 95th-percentile pixel of the brightest frame (the lit façade sign), ≥ 7.4:1 on the kitchen and room loops (`research/tools/` measurement, 3 frames a second) | H1, lead, proof |
+
+No gradient except the hero tint's slight bottom deepening; no shadow except Circle's whisper on the booking panel and floating sheets.
 
 ---
 
-## 8. Menu page (/menu)
+## 3. Grid and spacing
 
-Uber Eats’ store page as the structural reference.
+- One 12-column grid, content ≤ 1280px, side margins 20 / 32 / 48px (phone / tablet / ≥ 1024), gaps 16 / 24 / 32px.
+- Sections padded 64px (phone) / 96px (≥ 1024px); 32 / 48px from a section header to its content.
+- **One section header everywhere:** the two-tone H2 across columns 1–8; the lead under it in columns 1–6 (18–20px, muted); the section's control (round arrows, a link) at the right end of the lead's line, columns 9–12. Phones: stacked, lead 16px under the H2, controls under the lead.
+- Every section starts on the same left edge; full-bleed media (hero, venue stage on phones) is the only thing that crosses the margins.
 
-- **Store header:** wide banner (8px radius from md, full-bleed on phones), logo tile overlapping its lower edge, “Chez Chiro” (40 → 48px, 700), one meta line (4,4 ★ (54 avis Google) · Livraison à partir de 500 FCFA · 9h–20h · Paiement à la livraison; a wrapped line never starts with a separator), “Rechercher un plat” (live, accent-insensitive; the empty state offers to ask on WhatsApp).
-- **Category navigation:** sticky under the header, horizontal scroll on phones, pill tabs with the active one filled brown (`AnimatedBackground`), following the scroll. First category “Populaires”: Sauce Gbota Royal, the four homepage classics, Pack Banger.
-- **Item cards:** 1 column on phones, 2 from md. 1px hairline, 8px radius, 16px padding, no shadow; hover = soft surface + thumbnail zoom. Name (bold), description clamped to 2 lines (precisions like “la tête de mouton” move here), price on its own line (“à partir de 3 000 FCFA”), price notes in caption. A square 112px thumbnail on the right only for a real photo whose watermark is not visible; otherwise the text takes the width. “Signature” badge on Sauce Gbota Royal only.
-- **Ordering:** the whole card and its round orange “+” add the dish to an order (localStorage, no account); the “+” then becomes a brown − n + stepper. A “Votre commande (n)” bar (bottom on phones, floating from md) opens a drawer (native `<dialog>`: bottom sheet on phones, side panel from md) with quantities, an indicative “à partir de” total (delivery excluded, confirmed by Chez Chiro) and one “Envoyer la commande sur WhatsApp” button: every dish with its quantity and subtotal, a neighbourhood line, the indicative total. Empty order: the usual WhatsApp + call bar on phones. Homepage dish links still open WhatsApp directly.
+## 4. Shape
 
----
+| Element | Radius |
+|---|---|
+| Media (photos, loops, posters, map) | 10px |
+| Cards (dish cards, review cards) | 16px |
+| Booking panel, sheets | 24px |
+| Buttons, inputs, chips, tabs, segmented controls | pill (textarea 20px) |
+| Full-bleed bands | square |
 
-## 9. Do / don't
+Button height 52px (44px for small controls), inputs 52px with 16px text.
 
-**Do**
-- One primary orange button per block.
-- Let photos and big bold type carry the page.
-- Keep copy short and concrete: dish names, prices in FCFA (`3 500 FCFA`), times, places.
+## 5. Components
 
-**Don't**
-- Italic or serif accent words, wordplay headlines ("Ça *mijote*").
-- Eyebrows above every heading.
-- Shadows, gradients, glows, decorative circles, tilted cards, marquees, rotating badges.
-- Orange text on cream for anything smaller than 24px bold.
-- Centred paragraphs.
+**Buttons (two levels + text link).**
+- Primary: orange pill, white bold 19px label, arrow or icon at the right end. Hover / press: « le point chaud », a `#C9531A` circle grows from the arrow's position to fill the pill (clip-path circle, 260ms) while the arrow moves 3px forward; on touch the same circle runs on press.
+- Secondary on night: white 1px outline pill, white label; hover fills white with a night label (colour shift, 200ms).
+- Secondary on white: anthracite 1px outline pill; hover fills anthracite with a white label.
+- Text link: anthracite (white on night), arrow 4px forward on hover, no underline at rest, a 1px underline drawn from the left on hover.
+
+**Round arrow buttons** (card rows): 48px circles, 1px hairline, ink arrow; hover fills ink. Disabled at the row's ends (30 % opacity).
+
+**Dish card** (white section): borderless, 4:5 media at 10px, name (H3), one line of accompaniments, the price in anthracite tabular figures (« à partir de 3 000 FCFA »), the whole card a link to /menu. Media still at rest; hover (pointer) or centred (touch) plays its loop and zooms 1.04.
+
+**Booking panel** (Circle): white, 1px `--line` border, 24px radius, whisper shadow `0 1px 2px rgb(16 18 17 / .04), 0 12px 32px rgb(16 18 17 / .06)`; a pill segmented control « Sur place · À emporter · Livraison » with a sliding white thumb on a mist track; pill inputs on mist; chips (mist, chosen = anthracite with white text); people stepper with 44px round buttons.
+
+**Mono fact label:** Azeret Mono 12px uppercase +0.06em, muted; used for hours, levels (« 01 · Rez-de-chaussée »), dates (« 4 déc. »), view counts, the proof line. Never above a heading.
+
+**Dark vs white versions:** every component has both; on night the text is white and hairlines 12 % white; on white the text is anthracite and hairlines `#E6E7E6`. Orange is the same on both, filled.
+
+## 6. Motion tokens
+
+- One easing: `cubic-bezier(0.22, 1, 0.36, 1)`; hovers 200–260ms; reveals 500–700ms; stagger 70ms (word wipe) / 60ms (lines and cards).
+- Only transform, opacity, clip-path and colour change.
+- Scroll-linked effects: CSS scroll-driven animations (`animation-timeline: view()`) of registered custom properties (`@property`), so one set of styles serves both drivers; where the browser has no scroll timelines, Motion's `scroll()` writes the same properties (module fetched after the first paint). Static and complete under `prefers-reduced-motion`, without JS and on an anchor.
+- Video: muted, inline, looping, poster first, paused off screen, at most three playing with a pointer and one on touch screens (R2), poster only under reduced motion or Save-Data.
+
+## 7. Signatures of this site (R2; see CLAUDE.md)
+
+1. **R2 header that stays**: always visible, transparent over the hero, then solid anthracite with an 8 % white hairline (64 / 56px), state set before the first paint; logo and links only, the current link in orange-light (`aria-current`), no bar under it.
+2. **R2 hero, one medium**: the room loop on portrait screens, the room photo on landscape screens (art direction: the 720px portrait loop would be upscaled 2× on a wide screen), 100svh, a plain dark tint; the H1's two lines rise out of masks on load; the proof as an orange band on the hero's bottom edge, one ruled row on desktop, two rows on phones (type sized from the width so each fact stays whole at 360px); on exit the medium scales to 1.08 and dims (view timeline, Motion fallback).
+3. **« Les portes s'ouvrent »** (R1, kept): every band's ground opens from its centre line as it enters; the R2 orange bands open the same way.
+4. **Two-tone headings that fill** (R1, kept); R2 titles of the redone sections also rise line by line out of masks (90ms apart); on orange, line 2 is static white.
+5. **R2 « Trois niveaux »**: three tall media side by side (a 1.15-card snap row on phones); hover or the middle of the screen zooms 1.05, plays the level's clip and turns the name orange.
+6. **Loops that wake up** (R1, kept) in the dish row, now bleeding to the right edge with equal card heights.
+7. **« Les lumières s'allument »** (R1, kept) in the gallery.
+8. **R2 « Ils sont passés chez Chiro »**: two rows of guest photos drifting in opposite directions with the scroll, on orange (Aristote's decision: Iced Drink's gallery movement).
+9. **R2 reviews across the width**: a featured quote in columns 1–7 beside a ruled list in 8–12, both on the same hairlines; a snap row with an orange-ringed centred card on phones.
+10. **« Le point chaud »** (R1, kept): pills fill with a darker circle from their arrow; the R2 near-black pill on orange does the same in anthracite.
+11. **The pin's label unfolds** (R1, kept).
+
+**Touch (R2):** the element crossing the middle of the screen takes the hover state (`[data-centre-line] [data-centre-item]`, an IntersectionObserver watching the middle 20 % of the screen's height), a tap does it too; one loop at a time on touch screens.
+
+**Retired in R2 (not to reuse):** the three-loop hero with door leaves, the words wiping in from the left, the « Du virtuel au réel » exit with side loops, the pinned « Trois niveaux » stage with wipes, index and progress line, the header that takes each band's colour and hides on scroll down.
+
+## 8. Decisions
+
+1. Case 2; orange and anthracite only, plus neutrals derived from anthracite.
+2. Instrument Sans (one family) + Azeret Mono for facts.
+3. R2 rhythm: hero (photo / loop + orange band) · white (L'histoire) · night (Le lieu) · white (La cuisine) · night (la galerie) · white (Réserver) · night (L'ouverture) · **orange** (Ils sont passés) · white (avis + Nous trouver) · **orange** (closing) · anthracite footer. No two neighbours share a ground.
+4. Pills for every action and control; 10 / 16 / 24px for media / cards / panels.
+5. Short muted loops allowed (Aristote's exception for this site), with the video rules above.
+6. Real media only: the October AI hero is gone from the homepage and from /menu.
+7. The app stays at the repo root (Vercel's Root Directory is empty: checked on the live project, 14 Dec 2026).
+8. R2: orange becomes a surface in three places, with near-black text; it stays the only accent.
+9. R2: the kept sections render exactly as in R1 (pixel comparison in `screenshots/r2/avant` / `apres`); shared code was changed only where it leaves them identical.

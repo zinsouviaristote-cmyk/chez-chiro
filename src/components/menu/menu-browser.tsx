@@ -61,7 +61,7 @@ function CategoryNav({ active, onPick }: { active: string; onPick: (id: string) 
   }, [active]);
 
   return (
-    <nav aria-label="Catégories du menu" className="sticky top-[65px] z-30 border-b border-line bg-cream">
+    <nav aria-label="Catégories du menu" className="sticky top-[var(--hh)] z-30 border-b border-line bg-cream">
       <div ref={barRef} className="no-scrollbar container-site overflow-x-auto">
         <AnimatedBackground
           value={active}

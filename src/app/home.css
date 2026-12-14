@@ -1,0 +1,1434 @@
+/*
+  Chez Chiro R1 — homepage (reference-design.md). Every scroll-linked effect
+  reads a registered custom property (--hx, --open, --fill, --vp, --lit)
+  animated by a CSS view timeline under html[data-scrub="css"], or written
+  by Motion's scroll() under html[data-scrub="js"]. Under reduced motion
+  (data-scrub="off") nothing moves and everything is complete.
+*/
+
+.night {
+  --sh-muted: var(--color-muted-night);
+  --rule: rgb(255 255 255 / 0.14);
+}
+.light {
+  --sh-muted: var(--color-muted);
+  --rule: var(--color-line);
+}
+
+/* R2: the distance from the content edge to the screen's edge, for rows
+   that bleed (the container is 1280px wide at most, plus its margins). */
+.container-site {
+  --bleed: max(var(--gx), (100vw - var(--sbw, 0px) - 1280px) / 2);
+}
+
+/* Media frame: 10px, the image settles inside on hover where asked. */
+.frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--color-char);
+  isolation: isolate;
+}
+.light .frame {
+  background: var(--color-mist);
+}
+.frame__img {
+  transition: transform 0.6s var(--ease-out-soft);
+}
+
+/* ───────────────────────── Loops ───────────────────────── */
+/* These rules are unlayered, so they beat every Tailwind utility: leave
+   a loop placed with `absolute inset-0` alone. */
+.loop {
+  overflow: hidden;
+}
+.loop:not(.absolute) {
+  position: relative;
+}
+.loop__poster,
+.loop__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.loop__video {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.loop__video[data-on] {
+  opacity: 1;
+}
+
+/* ───────────────────────── « Les portes s'ouvrent » ───────────────────────── */
+.band.night,
+.band.light {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--prev);
+}
+.band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--ground);
+  clip-path: inset(0 calc(50% - var(--open) * 50%));
+}
+.band.night {
+  --ground: var(--color-night);
+}
+.band.light {
+  --ground: #fff;
+}
+.band__in {
+  opacity: clamp(0, calc(var(--open) * 2.2 - 1.2), 1);
+}
+/* While the doors open, the content is cut by the same doors (nothing
+   spills onto the previous colour); fully open, nothing is clipped. */
+html[data-scrub="css"] .band__in,
+html[data-scrub="js"] .band__in {
+  clip-path: inset(-100vh calc(50% - var(--open) * 50%));
+}
+html[data-scrub="css"] .band {
+  animation: band-open linear both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 60%;
+}
+@keyframes band-open {
+  from {
+    --open: 0;
+  }
+  to {
+    --open: 1;
+  }
+}
+
+/* ───────────────────────── Hero (R2) ───────────────────────── */
+/* The room full bleed (row 1) above the orange proof band (row 2), 100svh
+   together, under the transparent header. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  margin-top: calc(-1 * var(--hh));
+  height: 100svh;
+  min-height: 36rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  overflow: clip;
+}
+.hero__media,
+.hero__tint,
+.hero__content {
+  grid-area: 1 / 1;
+}
+.hero__media {
+  position: relative;
+  z-index: 0;
+  overflow: hidden;
+}
+.hero__frame,
+.hero__img,
+.hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hero__img,
+.hero__video {
+  object-fit: cover;
+}
+.hero__img {
+  object-position: 50% 62%;
+}
+.hero__video {
+  display: none;
+}
+@media (orientation: portrait) {
+  .hero__img {
+    object-position: 50% 50%;
+  }
+  .hero__video {
+    display: block;
+  }
+}
+/* Darkens as the hero leaves (scroll-linked, opacity only). */
+.hero__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-night);
+  opacity: 0;
+  pointer-events: none;
+}
+/* One plain dark tint, deeper where the text sits (bottom). Contrast on the
+   brightest pixels under the text: lead 7:1, title 6:1. */
+.hero__tint {
+  position: relative;
+  z-index: 1;
+  background:
+    linear-gradient(to bottom, rgb(16 18 17 / 0) 38%, rgb(16 18 17 / 0.62) 100%),
+    rgb(16 18 17 / 0.42);
+  pointer-events: none;
+}
+.hero__content {
+  position: relative;
+  z-index: 2;
+  align-self: end;
+  padding-top: calc(var(--hh) + 2rem);
+  padding-bottom: 2.25rem;
+}
+.hero__title {
+  font-size: clamp(2.5rem, 1.45rem + 4.4vw, 5.5rem);
+  max-width: 15ch;
+}
+.hero .lm {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.hero__l1,
+.hero__l2 {
+  display: block;
+}
+.hero__l2 {
+  color: rgb(255 255 255 / 0.66);
+}
+.hero__lead {
+  margin-top: 1.25rem;
+  max-width: 35rem;
+  color: rgb(255 255 255 / 0.9);
+}
+.hero__actions {
+  margin-top: 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+@media (min-width: 1024px) {
+  .hero__content {
+    padding-bottom: 3.5rem;
+  }
+  .hero__title {
+    max-width: 17ch;
+  }
+}
+
+/* The proof: a full-width orange band on the hero's bottom edge, near-black
+   text (5.5:1); two neat rows on phones, one ruled row from 1024px. */
+.hero__proof {
+  grid-row: 2;
+  position: relative;
+  z-index: 2;
+  background: var(--color-orange);
+  color: var(--color-night);
+}
+.hero__proof-list {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  justify-content: space-between;
+  gap: 0.375rem 0.75rem;
+  padding-block: 0.875rem;
+  /* the two longest facts share a row: the size follows the width so they
+     stay whole down to 360px (13.8px at 390, 12.6px at 360) */
+  font-size: min(0.875rem, calc(4.1vw - 2.2px));
+  line-height: 1.35;
+  letter-spacing: -0.005em;
+}
+.hero__proof-list li {
+  white-space: nowrap;
+}
+.hero__proof-list strong {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+@media (min-width: 1024px) {
+  .hero__proof-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    justify-content: stretch;
+    gap: 0;
+    padding-block: 1.125rem;
+    font-size: 1rem;
+  }
+  .hero__proof-list li + li {
+    border-left: 1px solid rgb(16 18 17 / 0.24);
+    padding-left: 1.5rem;
+  }
+}
+
+/* Load: the photo settles 1.05 → 1, the two lines of the title rise out of
+   their masks (90ms apart), then the lead, the pills and the proof facts.
+   Transform and opacity only; the LCP image is painted whole at once. */
+@keyframes line-up {
+  from {
+    transform: translate3d(0, 105%, 0);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+}
+@keyframes hero-settle {
+  from {
+    transform: scale(1.05);
+  }
+}
+html[data-motion="on"] .hero__frame {
+  animation: hero-settle 1.6s var(--ease-out-soft) both;
+}
+html[data-motion="on"] .hero__l1 {
+  animation: line-up 0.8s var(--ease-out-soft) 0.12s both;
+}
+html[data-motion="on"] .hero__l2 {
+  animation: line-up 0.8s var(--ease-out-soft) 0.21s both;
+}
+html[data-motion="on"] .hero__fade {
+  animation: rise 0.6s var(--ease-out-soft) both;
+  animation-delay: var(--d, 0.5s);
+}
+html[data-motion="on"] .hero__proof-list li {
+  animation: rise 0.5s var(--ease-out-soft) both;
+  animation-delay: calc(0.72s + var(--i, 0) * 70ms);
+}
+.hero__proof-list li:nth-child(2) {
+  --i: 1;
+}
+.hero__proof-list li:nth-child(3) {
+  --i: 2;
+}
+.hero__proof-list li:nth-child(4) {
+  --i: 3;
+}
+
+/* Exit, scroll-linked as the hero leaves: the room scales 1 → 1.08 and
+   darkens (transform and opacity, on the compositor). Motion's scroll()
+   writes --hx where view timelines are missing. */
+html[data-scrub="css"] .hero__media {
+  animation: hero-exit linear both;
+  animation-timeline: view();
+  animation-range: exit 0% exit 100%;
+}
+html[data-scrub="css"] .hero__media::after {
+  animation: hero-dim linear both;
+  animation-timeline: --hero-media;
+  animation-range: exit 0% exit 100%;
+}
+html[data-scrub="css"] .hero__media {
+  view-timeline: --hero-media block;
+}
+@keyframes hero-exit {
+  to {
+    transform: scale(1.08);
+  }
+}
+@keyframes hero-dim {
+  to {
+    opacity: 0.55;
+  }
+}
+html[data-scrub="js"] .hero__media {
+  transform: scale(calc(1 + var(--hx) * 0.08));
+}
+html[data-scrub="js"] .hero__media::after {
+  opacity: calc(var(--hx) * 0.55);
+}
+
+/* ───────────────────────── L'histoire ───────────────────────── */
+.story {
+  display: grid;
+  gap: 2.5rem;
+}
+.story__text {
+  display: grid;
+  gap: 1.75rem;
+  align-content: start;
+}
+.story__quote p {
+  font-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.875rem);
+  font-weight: 500;
+  line-height: 1.28;
+  letter-spacing: -0.025em;
+  text-wrap: pretty;
+}
+.story__facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--rule);
+}
+.story__facts > div {
+  padding: 1rem 1rem 0 0;
+}
+.story__facts > div + div {
+  padding-left: 1rem;
+  border-left: 1px solid var(--rule);
+}
+.story__facts dd {
+  margin-top: 0.375rem;
+  font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.375rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.story__photo {
+  aspect-ratio: 4 / 3;
+}
+@media (min-width: 1024px) {
+  .story {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 2rem;
+    align-items: stretch;
+  }
+  .story__text {
+    grid-column: 1 / span 5;
+    align-content: space-between;
+  }
+  .story__photo {
+    grid-column: 7 / -1;
+    aspect-ratio: auto;
+    min-height: 30rem;
+  }
+}
+
+/* ───────────────────────── Le lieu: « Trois niveaux » (R2) ───────────────────────── */
+/* Phones and tablets: a snap row bleeding to both screen edges, the first
+   card on the content edge (≈ 1.15 cards in view at 390px). From 1024px:
+   three equal columns of four on the 12-column grid. */
+.levels {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 0.75rem) / 1.15);
+  gap: 0.75rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  margin-inline: calc(-1 * var(--bleed));
+  padding-inline: var(--bleed);
+  scroll-padding-inline: var(--bleed);
+}
+@media (min-width: 640px) {
+  .levels {
+    grid-auto-columns: calc((100% - 1.5rem) / 2.2);
+    gap: 1.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .levels {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+    overflow: visible;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+}
+.level {
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+}
+.level__media {
+  aspect-ratio: 3 / 4;
+}
+@media (min-width: 1024px) {
+  .level__media {
+    aspect-ratio: 4 / 5;
+  }
+}
+.level__media .loop {
+  transition: transform 0.6s var(--ease-out-soft);
+}
+.level__note {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 1;
+  padding: 0.35rem 0.65rem;
+  border-radius: 9999px;
+  background: rgb(16 18 17 / 0.72);
+  color: #fff;
+  font-size: 0.6875rem;
+}
+.level__text {
+  margin-top: 1.25rem;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 1rem;
+  align-items: baseline;
+}
+.level__n {
+  grid-row: span 2;
+  font-size: clamp(2.25rem, 1.8rem + 1.4vw, 3rem);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-orange);
+}
+.level .h3 {
+  transition: color 0.2s ease;
+}
+.level__line {
+  margin-top: 0.5rem;
+  color: var(--color-muted-night);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+/* Active = hovered (pointer) or crossing the middle of the screen (touch):
+   the media zooms, the loop plays, the name turns orange. */
+.level[data-active] .level__media .loop {
+  transform: scale(1.05);
+}
+.level[data-active] .h3 {
+  color: var(--color-orange-light);
+}
+@media (hover: hover) and (pointer: fine) {
+  .level:hover .h3 {
+    color: var(--color-orange-light);
+  }
+}
+
+/* ───────────────────────── La cuisine ───────────────────────── */
+/* R2: the row bleeds to both screen edges, its first card on the content
+   edge; ≈ 1.15 cards in view on phones, 2.4 on tablets, 4 whole cards on
+   the grid from 1280px with the fifth entering at the screen's edge. */
+.dish-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 1rem) / 1.15);
+  gap: 1rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  margin-inline: calc(-1 * var(--bleed));
+  padding-inline: var(--bleed);
+  scroll-padding-inline: var(--bleed);
+  padding-bottom: 0.25rem;
+}
+@media (min-width: 768px) {
+  .dish-row {
+    grid-auto-columns: calc((100% - 2 * 1.5rem) / 2.4);
+    gap: 1.5rem;
+  }
+}
+@media (min-width: 1280px) {
+  .dish-row {
+    grid-auto-columns: calc((100% - 3 * 1.5rem) / 4);
+  }
+}
+.dish {
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  color: var(--color-anthracite);
+}
+.dish__media {
+  aspect-ratio: 4 / 5;
+}
+.dish__media .loop {
+  transition: transform 0.6s var(--ease-out-soft);
+}
+.dish[data-active] .dish__media .loop,
+.dish[data-active] .dish__media > .frame__img {
+  transform: scale(1.04);
+}
+@media (hover: hover) and (pointer: fine) {
+  .dish:hover .dish__media > .frame__img {
+    transform: scale(1.04);
+  }
+}
+.dish__price {
+  margin-top: auto;
+  padding-top: 0.875rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.dish__price span {
+  font-size: 0.9375rem;
+}
+.dish .h3 {
+  text-wrap: balance;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  min-height: calc(2lh);
+}
+.dish__with {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  min-height: calc(2lh);
+}
+.dish--more {
+  scroll-snap-align: start;
+}
+.dish__more-box {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 24rem;
+  padding: 1.5rem;
+  border-radius: 16px;
+  background: var(--color-anthracite);
+  color: #fff;
+  transition: background-color 0.2s ease;
+}
+.dish__more-cta {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding-top: 1.5rem;
+  font-size: 1.1875rem;
+  font-weight: 700;
+}
+.dish--more:is(:hover, :focus-visible, :active) .dish__more-box {
+  background: var(--color-night);
+}
+.dish--more:is(:hover, :focus-visible, :active) .pill__arrow {
+  transform: translateX(4px);
+}
+
+/* ───────────────────────── La galerie: « Les lumières s'allument » ───────────────────────── */
+.gallery__rows {
+  display: grid;
+  gap: 0.5rem;
+}
+.gallery__row {
+  display: grid;
+  grid-auto-flow: column;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-inline: var(--gx, 1.25rem);
+  scroll-padding-inline: var(--gx, 1.25rem);
+  --gx: 1.25rem;
+}
+.gallery__tile {
+  scroll-snap-align: start;
+  height: 15rem;
+  margin: 0;
+}
+.gallery__tile--wide {
+  width: 21rem;
+}
+.gallery__tile--mid {
+  width: 15rem;
+}
+.gallery__tile--tall {
+  width: 10.5rem;
+}
+.gallery__dim {
+  position: absolute;
+  inset: 0;
+  background: var(--color-night);
+  --t-on: clamp(0, var(--lit) * 9 - var(--t), 1);
+  opacity: calc((1 - var(--t-on)) * 0.84);
+  pointer-events: none;
+}
+.gallery__tile .frame__img {
+  transform: scale(calc(1.08 - var(--t-on, 1) * 0.08));
+}
+.gallery__tile {
+  --t-on: clamp(0, var(--lit) * 9 - var(--t), 1);
+}
+@media (min-width: 640px) {
+  .gallery__row {
+    --gx: 2rem;
+  }
+}
+@media (min-width: 1024px) {
+  .gallery__rows {
+    max-width: calc(1280px + 6rem);
+    margin-inline: auto;
+    padding-inline: 3rem;
+    gap: 0.75rem;
+  }
+  .gallery__row {
+    padding-inline: 0;
+    overflow: visible;
+    gap: 0.75rem;
+    grid-auto-flow: row;
+    grid-template-columns: 1.6fr 0.75fr 1.15fr 0.75fr;
+  }
+  .gallery__row:nth-child(2) {
+    grid-template-columns: 1.15fr 0.75fr 1.6fr 1fr;
+  }
+  .gallery__tile,
+  .gallery__tile--wide,
+  .gallery__tile--mid,
+  .gallery__tile--tall {
+    width: auto;
+    height: clamp(16rem, 24vw, 22rem);
+  }
+}
+/* The gallery is also a band: both timelines on the one element. */
+html[data-scrub="css"] .band.gallery {
+  animation:
+    band-open linear both,
+    gallery-lit linear both;
+  animation-timeline: view(), view();
+  animation-range:
+    entry 0% entry 60%,
+    entry 30% cover 58%;
+}
+@keyframes gallery-lit {
+  from {
+    --lit: 0;
+  }
+  to {
+    --lit: 1;
+  }
+}
+
+/* ───────────────────────── Réserver ───────────────────────── */
+.ways {
+  display: grid;
+  gap: 1.5rem;
+}
+.ways-panel {
+  padding: 1.25rem;
+  border: 1px solid var(--color-line);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgb(16 18 17 / 0.04),
+    0 12px 32px rgb(16 18 17 / 0.06);
+}
+.ways__photo {
+  aspect-ratio: 16 / 10;
+}
+@media (min-width: 640px) {
+  .ways-panel {
+    padding: 2rem;
+  }
+}
+@media (min-width: 1024px) {
+  .ways {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 2rem;
+    align-items: stretch;
+  }
+  .ways__panel {
+    grid-column: 1 / span 7;
+  }
+  .ways__photo {
+    grid-column: 8 / -1;
+    aspect-ratio: auto;
+    min-height: 100%;
+  }
+}
+
+/* Pill segmented control with a sliding white thumb on a mist track */
+.seg {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--seg-n), minmax(0, 1fr));
+  padding: 4px;
+  border-radius: 9999px;
+  background: var(--color-mist);
+}
+.seg__thumb {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc((100% - 8px) / var(--seg-n));
+  border-radius: 9999px;
+  background: var(--color-anthracite);
+  transform: translate3d(calc(var(--seg-i) * 100%), 0, 0);
+  transition: transform 0.32s var(--ease-out-soft);
+}
+.seg__btn {
+  position: relative;
+  min-height: 2.75rem;
+  border-radius: 9999px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  transition: color 0.2s ease;
+}
+.seg__btn[aria-selected="true"] {
+  color: #fff;
+}
+.field-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.field {
+  width: 100%;
+  height: 3.25rem;
+  padding: 0 1.25rem;
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  background: var(--color-mist);
+  color: var(--color-anthracite);
+  font-size: 1rem;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+.field:hover {
+  border-color: rgb(39 41 40 / 0.3);
+}
+.field:focus {
+  border-color: var(--color-anthracite);
+  background: #fff;
+}
+.field[aria-invalid="true"] {
+  border-color: #b3411a;
+}
+.field--area {
+  height: auto;
+  min-height: 5.5rem;
+  padding: 0.875rem 1.25rem;
+  border-radius: 20px;
+  resize: vertical;
+}
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 4px;
+  border-radius: 9999px;
+  background: var(--color-mist);
+}
+.stepper button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  background: #fff;
+  font-size: 1.25rem;
+  font-weight: 600;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+.stepper button:disabled {
+  opacity: 0.35;
+}
+.stepper button:not(:disabled):active {
+  background: var(--color-anthracite);
+  color: #fff;
+}
+@media (hover: hover) and (pointer: fine) {
+  .stepper button:not(:disabled):hover {
+    background: var(--color-anthracite);
+    color: #fff;
+  }
+}
+.stepper output {
+  min-width: 2.5rem;
+  text-align: center;
+  font-size: 1.125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border-radius: 9999px;
+  background: var(--color-mist);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+.chip:has(input:checked),
+.chip--btn[aria-pressed="true"],
+.chip--btn[aria-checked="true"] {
+  background: var(--color-anthracite);
+  color: #fff;
+}
+.chip:has(input:focus-visible) {
+  outline: 2px solid var(--color-orange);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .chip:not(:has(input:checked)):not([aria-pressed="true"]):not([aria-checked="true"]):hover {
+    background: #e9eae8;
+  }
+}
+.ways-steps {
+  display: grid;
+  border-top: 1px solid var(--color-line);
+}
+.ways-steps li {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  gap: 0.75rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--color-line);
+  font-size: 1.0625rem;
+  line-height: 1.45;
+}
+.ways-steps .mono {
+  padding-top: 0.25rem;
+  color: var(--color-muted);
+}
+
+/* ───────────────────────── L'ouverture ───────────────────────── */
+.opening {
+  display: grid;
+  gap: 2rem;
+}
+.opening__photo {
+  aspect-ratio: 1 / 1;
+}
+.opening__programme {
+  display: grid;
+  border-top: 1px solid var(--rule);
+}
+.opening__programme li {
+  display: grid;
+  grid-template-columns: 5rem 1fr;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 1.0625rem;
+  line-height: 1.45;
+}
+.opening__programme .mono {
+  padding-top: 0.3rem;
+}
+.opening__videos {
+  margin-top: 2rem;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 62%;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  margin-inline: calc(-1 * var(--gx));
+  padding-inline: var(--gx);
+  scroll-padding-inline: var(--gx);
+}
+.opening__videos > * {
+  scroll-snap-align: start;
+}
+.opening__strip {
+  margin-top: 2rem;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 15rem;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  margin-inline: calc(-1 * var(--gx));
+  padding-inline: var(--gx);
+  scroll-padding-inline: var(--gx);
+}
+.opening__strip > * {
+  scroll-snap-align: start;
+  height: 12rem;
+  margin: 0;
+}
+.opening__strip-wide {
+  width: 21rem;
+}
+@media (min-width: 1024px) {
+  .opening {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 2rem;
+  }
+  .opening__photo {
+    grid-column: 1 / span 5;
+    aspect-ratio: auto;
+    min-height: 100%;
+  }
+  .opening__side {
+    grid-column: 6 / -1;
+    display: flex;
+    flex-direction: column;
+  }
+  .opening__videos {
+    margin: 2.5rem 0 0;
+    padding: 0;
+    overflow: visible;
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+  .opening__strip {
+    grid-auto-flow: row;
+    grid-template-columns: 1.78fr 0.73fr 0.69fr;
+    gap: 0.75rem;
+    margin-inline: 0;
+    padding: 0;
+    overflow: visible;
+  }
+  .opening__strip > *,
+  .opening__strip-wide {
+    width: auto;
+    height: clamp(14rem, 20vw, 18rem);
+  }
+}
+
+/* TikTok tiles */
+.tt-tile {
+  margin: 0;
+}
+.tt-tile__frame {
+  aspect-ratio: 18 / 25;
+}
+.tt-tile__btn {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  text-align: left;
+}
+.tt-tile__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgb(16 18 17 / 0.5), rgb(16 18 17 / 0) 40%);
+}
+.tt-tile__views {
+  position: absolute;
+  left: 0.75rem;
+  top: 0.75rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 9999px;
+  background: rgb(16 18 17 / 0.72);
+  color: #fff;
+  font-size: 0.6875rem;
+}
+.tt-tile__play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 9999px;
+  background: var(--color-orange);
+  color: #fff;
+  transform: translate(-50%, -50%);
+  transition: transform 0.22s var(--ease-out-soft);
+}
+.tt-tile__play svg {
+  transform: translateX(2px);
+}
+.tt-tile:is(:hover, [data-centred]) .frame__img {
+  transform: scale(1.04);
+}
+.tt-tile:is(:hover, [data-centred]) .tt-tile__play,
+.tt-tile__btn:focus-visible .tt-tile__play {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+/* Gallery / strip tiles centred on touch take the hover state */
+.gallery__tile[data-centred] .frame__img,
+.opening__strip > [data-centred] .frame__img {
+  transform: scale(1.04);
+}
+@media (hover: hover) and (pointer: fine) {
+  .gallery__tile:hover .frame__img,
+  .opening__strip > :hover .frame__img,
+  .story__photo:hover .frame__img,
+  .ways__photo:hover .frame__img,
+  .opening__photo:hover .frame__img {
+    transform: scale(1.04);
+  }
+}
+
+/* ───────────────────────── Avis + Infos ───────────────────────── */
+/* R2 reviews across the full width: the featured review large (1–7), four
+   short ones as a ruled list (8–12); on phones the featured one, then the
+   short ones as a snap row of cards bleeding to the screen's edges. */
+.reviews {
+  display: grid;
+  gap: 2rem;
+}
+.review-feat__text {
+  margin-top: 1rem;
+  font-size: clamp(1.5rem, 0.9rem + 2.6vw, 3.125rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  text-wrap: pretty;
+  color: var(--color-anthracite);
+}
+.review-feat__who {
+  margin-top: 1.25rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.review-list {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 0.75rem) / 1.2);
+  gap: 0.75rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  margin-inline: calc(-1 * var(--bleed));
+  padding-inline: var(--bleed);
+  scroll-padding-inline: var(--bleed);
+}
+.review-item {
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  padding: 1.25rem;
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+  transition:
+    border-color 0.2s ease,
+    transform 0.25s var(--ease-out-soft);
+}
+.review-item__text {
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+.review-item__who {
+  margin-top: auto;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+.review-item[data-active] {
+  border-color: var(--color-orange);
+}
+@media (min-width: 640px) {
+  .review-list {
+    grid-auto-columns: calc((100% - 0.75rem) / 2.2);
+  }
+}
+@media (min-width: 1024px) {
+  .reviews {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 2rem;
+    align-items: stretch;
+  }
+  /* both columns open and close on a hairline at the same height: the
+     featured review's source sits on the list's last rule */
+  .review-feat {
+    grid-column: 1 / span 7;
+    display: flex;
+    flex-direction: column;
+    padding-block: 1.5rem 1.25rem;
+    border-block: 1px solid var(--color-line);
+  }
+  .review-feat__who {
+    margin-top: auto;
+    padding-top: 1.25rem;
+  }
+  .review-list {
+    grid-column: 8 / -1;
+    grid-auto-flow: row;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 0;
+    overflow: visible;
+    margin-inline: 0;
+    padding-inline: 0;
+    border-top: 1px solid var(--color-line);
+  }
+  .review-item {
+    padding: 1.25rem 0;
+    border: 0;
+    border-bottom: 1px solid var(--color-line);
+    border-radius: 0;
+  }
+  .review-item__who {
+    margin-top: 0;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .review-item:hover {
+    transform: translate3d(4px, 0, 0);
+  }
+}
+
+.infos {
+  display: grid;
+  gap: 2rem;
+}
+.facts {
+  display: grid;
+  border-top: 1px solid var(--color-line);
+}
+.facts > div {
+  display: grid;
+  gap: 0.375rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--color-line);
+  font-size: 1.0625rem;
+  line-height: 1.45;
+}
+@media (min-width: 640px) {
+  .facts > div {
+    grid-template-columns: 11rem 1fr;
+    gap: 1rem;
+  }
+  .facts dt {
+    padding-top: 0.3rem;
+  }
+}
+.infos__route {
+  margin-top: 1.5rem;
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: 1rem;
+  align-items: center;
+}
+.infos__route-tile figcaption {
+  display: none;
+}
+.infos__map {
+  height: 20rem;
+}
+@media (min-width: 1024px) {
+  .infos {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 2rem;
+  }
+  .infos__facts {
+    grid-column: 1 / span 5;
+  }
+  .infos__map {
+    grid-column: 6 / -1;
+    height: auto;
+    min-height: 34rem;
+  }
+}
+
+/* ───────────────────────── R2: orange grounds ───────────────────────── */
+/* On orange: near-black text (#101211, 5.5:1); white only for large bold
+   text (line 2 of the titles, 3.3:1); no muted greys. */
+.band.orange {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--prev);
+  --ground: var(--color-orange);
+}
+.orange {
+  background-color: var(--color-orange);
+  color: var(--color-night);
+  --sh-muted: var(--color-night);
+  --rule: rgb(16 18 17 / 0.22);
+}
+.orange .tt {
+  --tt-full: var(--color-night);
+  --tt-mute: #fff;
+}
+.orange .tt__2 {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: #fff;
+}
+
+/* ───────────────────────── R2: titles rise line by line ───────────────────────── */
+/* Each line in a mask; armed (below the viewport at hydration) the lines sit
+   under their masks and rise when the title enters, 90ms apart. */
+.tt--rise .lm {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+.tt--rise .lm > span {
+  display: block;
+}
+html[data-motion="on"] .tt--rise .lm > span {
+  transition: transform 0.75s var(--ease-out-soft);
+}
+html[data-motion="on"] .tt--rise .lm + .lm > span {
+  transition-delay: 90ms;
+}
+html[data-motion="on"] .tt--rise[data-armed] .lm > span {
+  transform: translate3d(0, 108%, 0);
+}
+
+/* ───────────────────────── R2: photos unveil ───────────────────────── */
+/* [data-unveil] frames open upward (clip-path) while the image settles
+   1.08 → 1, once, as they enter. */
+html[data-motion="on"] [data-unveil] {
+  transition: clip-path 0.8s var(--ease-out-soft) calc(var(--i, 0) * 90ms);
+}
+html[data-motion="on"] [data-unveil] :is(.frame__img, .loop) {
+  transition: transform 1s var(--ease-out-soft) calc(var(--i, 0) * 90ms);
+}
+html[data-motion="on"] [data-unveil][data-armed] {
+  clip-path: inset(100% 0 0 0 round 10px);
+}
+html[data-motion="on"] [data-unveil][data-armed] :is(.frame__img, .loop) {
+  transform: scale(1.08);
+}
+
+/* ───────────────────────── Ils sont passés chez Chiro ───────────────────────── */
+/* Two full-bleed rows of fixed height, each photo at its own ratio. With a
+   view timeline the rows drift in opposite directions across the section's
+   whole passage (composited transforms): row a from its left end to its
+   right end, row b the other way. Without motion: swipeable rows. */
+.guests {
+  view-timeline: --guests block;
+}
+.guests__rows {
+  display: grid;
+  gap: 0.625rem;
+  --th: 12.5rem;
+}
+@media (min-width: 1024px) {
+  .guests__rows {
+    gap: 1rem;
+    --th: 20rem;
+  }
+}
+.guests__row {
+  overflow: hidden;
+}
+.guests__track {
+  display: flex;
+  gap: 0.625rem;
+  width: max-content;
+}
+@media (min-width: 1024px) {
+  .guests__track {
+    gap: 1rem;
+  }
+}
+.guests__tile {
+  position: relative;
+  flex: none;
+  height: var(--th);
+  width: calc(var(--th) * var(--r));
+}
+.guests__tile .frame__img {
+  transition: transform 0.6s var(--ease-out-soft);
+}
+.guests__tile[data-active] .frame__img {
+  transform: scale(1.06);
+}
+@media (hover: hover) and (pointer: fine) {
+  .guests__tile:hover .frame__img {
+    transform: scale(1.06);
+  }
+}
+html[data-scrub="off"] .guests__row,
+html:not([data-scrub]) .guests__row {
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+}
+html[data-scrub="off"] .guests__tile {
+  scroll-snap-align: start;
+}
+html[data-scrub="css"] .guests__track--a {
+  animation: guests-a linear both;
+  animation-timeline: --guests;
+  animation-range: cover 0% cover 100%;
+}
+html[data-scrub="css"] .guests__track--b {
+  animation: guests-b linear both;
+  animation-timeline: --guests;
+  animation-range: cover 0% cover 100%;
+}
+@keyframes guests-a {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(calc(100vw - 100%), 0, 0);
+  }
+}
+@keyframes guests-b {
+  from {
+    transform: translate3d(calc(100vw - 100%), 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* ───────────────────────── Closing band ───────────────────────── */
+.closing {
+  display: grid;
+  gap: 1.75rem;
+}
+.closing__lead {
+  font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+  line-height: 1.5;
+  max-width: 28rem;
+}
+.closing__actions {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+@media (min-width: 1024px) {
+  .closing {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 2rem;
+    align-items: end;
+  }
+  .closing__title {
+    grid-column: 1 / span 7;
+  }
+  .closing__side {
+    grid-column: 8 / -1;
+  }
+}
+/* Near-black pill with a white label on orange (18.4:1), its partner an
+   outline in near-black. */
+.pill-ink {
+  background: var(--color-night);
+  color: #fff;
+}
+.pill-ink::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-anthracite);
+  clip-path: circle(0 at 2.2rem 50%);
+  transition: clip-path 0.26s var(--ease-out-soft);
+}
+.pill-ink:is(:focus-visible, :active)::before {
+  clip-path: circle(140% at 2.2rem 50%);
+}
+.pill-ghost-ink {
+  border: 1px solid var(--color-night);
+  color: var(--color-night);
+}
+.pill-ghost-ink:active {
+  background: var(--color-night);
+  color: #fff;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pill-ink:hover::before {
+    clip-path: circle(140% at 2.2rem 50%);
+  }
+  .pill-ghost-ink:hover {
+    background: var(--color-night);
+    color: #fff;
+  }
+}
+.orange :focus-visible {
+  outline-color: var(--color-night);
+}
