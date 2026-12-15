@@ -260,6 +260,21 @@ On Facebook: the ribbon-cutting reel of 4 Dec (87 K views) and, from October, «
 24. **Facebook « À propos »:** the address still reads « En ligne, Cotonou, Benin », no hours, the phone in 8 digits (56 49 99 82): may the owner update it (Calavi Tankpè address, 8h–2h / 5h le week-end, 10-digit numbers)?
 25. **The pin** (6.4339144, 2.3351678), unchanged since round 0.
 
+### 9.2 Added by the /menu round R3 (15 Dec 2026)
+
+26. **What the price tiers mean.** Most dishes have several prices online (gombo 3 000 / 3 500 / 4 500 / 5 000 / 6 000, riz gras avec cassoulet 4 500 → 8 000…) with no label. /menu shows « à partir de X FCFA » + « N formats », and the chooser lists every price under « Le prix du plat » with « Chez Chiro vous confirme le plat sur WhatsApp ». With the meaning (portion? the meat chosen?), the prices could be named.
+27. **The gaps (« .. ») in the online lists**: télibo (3 000, 3 500 .. 5 000, 6 000), igname pilée (3 000, 3 500 .. 6 000), foutou banane, riz au gras (.. 6 000), cassoulet. /menu shows only the printed prices: which are missing?
+28. **Gombo tiers**: 3 000 / 3 500 / 4 500 / 5 000 / 6 000, with no 4 000: a typo?
+29. **Riz gras avec cassoulet**: its note says tilapia « à partir de 3 500 » while the dish starts at 4 500 (and the raw price has a typo). /menu leaves the note out: what is the tilapia price?
+30. **Game options of the igname pilée and foutou banane** (« perdrix fromage, lapin de brousse fromage » from 5 000, « agouti fromage » 7 000; /menu raises the price list to match): what does « fromage » mean here, and are the minimums right?
+31. **The combined online items split per product on /menu**: « Jus d'ananas, Bissap, gingembre ou tamarin » → four juices at 500 FCFA (0,5 L for bissap, gingembre and tamarin; the ananas size is not given) and « Yaourt ou Dèguè mil ou Dèguè couscous » → three items at 600 FCFA (33 cl for the yaourt and the dèguè couscous; the dèguè mil size is not given). Same prices for each? (The separate « dessert » and « jus » entries of the online menu are the same products, shown once.)
+32. **The Spécial Pack de 10000f** (its picture is a WhatsApp screenshot from Aug 2025): still sold? (see item 5)
+33. **Online prices and dine-in**: /menu says « Les prix de la carte en ligne. La carte complète vous attend aussi au restaurant. » and offers « Sur place » in the order panel. Is a « sur place » order charged at the online price (poulet bicyclette complet 6 000 online, 7 000 in the booklet; choukouya 3 000 vs 7 000)?
+34. **« Paiement à la livraison »** (chezchiro.com), shown in the /menu top band, and **« Livraison à partir de 500 FCFA »** (the zone poster): still true from Tankpè? Mobile Money?
+35. **The attiéké photo** of the signature row (a frame of the TikTok « Food Challenge Chez Chiro Partie 1 »): is it their attiéké aloco poisson?
+36. **The rice photo** (`riz-gras-ailerons`): it shows riz au gras, a bowl of cassoulet and braised ailerons. /menu names it « Riz gras avec cassoulet »; the validated homepage card names it « Riz au gras » (unchanged in R3). Which dish is it? The homepage card is then aligned.
+37. **Sur place orders by WhatsApp**: does the team want table orders ahead of arrival (time and number of people), or only bookings?
+
 ---
 
 ## 10. Decisions for Aristote

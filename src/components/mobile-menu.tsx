@@ -3,15 +3,14 @@
 // Mobile navigation panel on anthracite (the header's colour), sliding in from the right over a dim
 // overlay. Code-split: loaded on idle by <SiteHeader />, so Motion never
 // weighs on the first paint.
-import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, LazyMotion, domAnimation, m, useReducedMotion } from "motion/react";
 import { useEffect, useRef } from "react";
-import logoWhite from "@/assets/images/logo-white.png";
 import { HOURS, LOCATION, NAV, PHONES } from "@/lib/site";
 import { callLink, orderLink } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 import { CloseIcon, WhatsAppIcon } from "./icons";
+import { BrandMark } from "./brand-mark";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -90,7 +89,7 @@ export default function MobileMenu({ open, onClose, current }: Props) {
             >
               {/* Same row as the header: the logo, the button where the menu button was */}
               <div className="flex h-[var(--hh)] shrink-0 items-center justify-between border-b border-white/10 pl-5 pr-2.5 sm:pl-8 sm:pr-5">
-                <Image src={logoWhite} alt="Restaurant Chez Chiro" sizes="96px" className="h-9 w-auto" />
+                <BrandMark />
                 <button
                   type="button"
                   onClick={onClose}

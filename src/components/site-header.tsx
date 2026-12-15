@@ -1,15 +1,14 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
-import logoWhite from "@/assets/images/logo-white.png";
 import { NAV } from "@/lib/site";
 import { whenSettled } from "@/lib/when-settled";
 import { MenuIcon } from "./icons";
 import { Arrow } from "./home-r1/band";
+import { BrandMark } from "./brand-mark";
 
 const loadMobileMenu = () => import("./mobile-menu");
 const MobileMenu = dynamic(loadMobileMenu, { ssr: false });
@@ -120,7 +119,7 @@ export function SiteHeader() {
       <header className="site-header">
         <div className="container-site flex h-full items-center justify-between gap-6">
           <Link href="/" onClick={onLogo} aria-label="Chez Chiro, retour à l'accueil" className="flex h-11 shrink-0 items-center">
-            <Image src={logoWhite} alt="" loading="eager" sizes="96px" className="h-9 w-auto lg:h-11" />
+            <BrandMark priority />
           </Link>
 
           <nav aria-label="Navigation principale" className="hidden lg:block">

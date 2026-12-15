@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, type KeyboardEvent, type ReactNode, type RefObject } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode, type RefObject } from "react";
 import { searchAreas, type Area } from "@/lib/delivery";
 import { cn, formatFcfa } from "@/lib/utils";
 import { CloseIcon, MapPinIcon } from "./icons";
@@ -50,6 +50,30 @@ export function AreaCombobox({
 }: Props) {
   const listId = useId();
   const [open, setOpen] = useState(false);
+  const pressing = useRef(false);
+
+  // Whether a mouse button or a pen is down somewhere on the page (see onBlur).
+  useEffect(() => {
+    const down = () => (pressing.current = true);
+    const up = () => (pressing.current = false);
+    document.addEventListener("pointerdown", down, true);
+    document.addEventListener("pointerup", up, true);
+    document.addEventListener("pointercancel", up, true);
+    return () => {
+      document.removeEventListener("pointerdown", down, true);
+      document.removeEventListener("pointerup", up, true);
+      document.removeEventListener("pointercancel", up, true);
+    };
+  }, []);
+
+  function closeOnBlur() {
+    if (!pressing.current) return setOpen(false);
+    // A press elsewhere: an inline list closing now would shorten a scrolled
+    // drawer under the pointer and the click would miss its button. Close it
+    // once that click is done, unless the field has the focus again.
+    const later = () => setTimeout(() => document.activeElement !== inputRef.current && setOpen(false));
+    document.addEventListener("pointerup", later, { once: true, capture: true });
+  }
   const [active, setActive] = useState(0);
 
   const results = searchAreas(value);
@@ -112,7 +136,7 @@ export function AreaCombobox({
             setOpen(true);
             onFocus?.();
           }}
-          onBlur={() => setOpen(false)}
+          onBlur={closeOnBlur}
           onKeyDown={onKeyDown}
           className="h-14 w-full rounded-full border border-transparent bg-mist pl-12 pr-12 text-body text-ink outline-none transition-colors duration-200 placeholder:text-ink-soft/80 hover:border-ink/30 focus:border-ink focus:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange aria-[invalid=true]:border-orange-deep"
         />

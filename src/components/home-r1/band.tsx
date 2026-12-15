@@ -36,6 +36,7 @@ export function Band({
       id={id}
       data-ground={ground}
       data-band=""
+      data-prev={prev}
       aria-labelledby={labelledBy}
       className={cn("band", ground, className)}
       style={{ "--prev": GROUND_COLOUR[prev] } as CSSProperties}

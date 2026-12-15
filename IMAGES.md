@@ -1,4 +1,4 @@
-# Chez Chiro — Image and video slots (R2, 15 Dec 2026)
+# Chez Chiro — Image and video slots (R3, 15 Dec 2026)
 
 Every file comes from Chez Chiro's own public channels (TikTok @restauchezchiro, Facebook « Restau Chez Chiro », chezchiro.com). **No stock, no AI image on the site** (the October AI hero was removed from the homepage and from /menu).
 
@@ -25,18 +25,48 @@ Priority 1 = shows on the first screens or carries a section; 2 = supporting. Pl
 | **Ils sont passés chez Chiro** (14 tiles, two drifting rows) | `guests/invite-jaune-table.jpg`, `invite-jus`, `invite-mur-fleurs`, `invites-service`, `invite-tiktok-plat`, `invite-cadre-facebook`, `invite-cadre-tiktok` (row A); `invite-carte`, `invite-cadre-facebook-2`, `invitees-table`, `invite-cadre-tiktok-2`, `invite-cadre-instagram`, `invite-cadre-tiktok-3`, `invite-bar` (row B) | Facebook, the Page's 4 Dec 2026 opening-day post (photographer's set; fbids in `research/MEDIA.md`) | Event logos (top ~150 px) and the date banner (bottom ~150 px) cropped; portraits 4:5 (854 × 1068), landscapes 3:2 (1143 × 762); a lighter grade (`contrast 1.03, saturation 1.04, unsharp 0.25`) | Good light, sharp; shown 200 px (phones) / 320 px (desktop) tall, sharp at 2× | 1 | **Consent of the guests to confirm**; the photographer's clean originals would allow larger tiles |
 | Infos, « Comment venir » (kept) | `posters/tiktok-7714761801778416903.jpg` | Frame at 2 s of the drive | as in R1 | 720 × 1000 | 2 | Keep |
 | Open Graph | `src/app/opengraph-image.jpg` | `salle-arches.jpg` + white logo + the hero H1 word for word + the hero's orange proof band (`research/tools/og-image.py`) | 1200 × 630 | — | 1 | Keep |
-| Logo on dark grounds | `src/assets/images/logo-white.png` | `logo.png` with its charcoal turned white (`research/tools/logo-white.py`), specks removed (`logo-despeckle.py`) | 711 × 380 | — | 1 | **Ask for the vector logo** |
+| Logo on dark grounds (footer) | `src/assets/images/logo-white.png` | `logo.png` with its charcoal turned white (`research/tools/logo-white.py`), specks removed (`logo-despeckle.py`) | 711 × 380 | — | 1 | **Ask for the vector logo** |
+| Header and mobile panel lock-up (R3) | `src/assets/images/logo-emblem-white.png` + « Chez Chiro » set in Instrument Sans 600 | The emblem cut from `logo-white.png` (the orange « C » and the « Restaurant » script removed, stray pixels near the spoon cleaned) | 390 × 380, shown 40 / 44 px tall (sharp at 2×) | — | 1 | The vector logo would give a cleaner emblem |
 
 Retired in R2 (moved out of `public/`, no longer made by `prepare-media.sh`): `clips/hero-facade-nuit.mp4` and `clips/hero-marmite-feu.mp4` with their posters (the R1 hero triptych).
 
 Prepared but not placed (kept for /menu and the next round): `gombo-marmite.jpg` (1152 × 1440, the best dish frame), `gombo-crabe.jpg`, `igname-pilon.jpg`, `mur-vegetal.jpg`, `palmier-fauteuil.jpg`, `suspension-rotin.jpg`, `terrasse-pergola.jpg`, `facade-jour.jpg`, `plateau-jus.jpg`, `cocktail-pizza.jpg`, `pizzas-table.jpg` (pizzas and cocktails are not on the online menu yet).
 
-## /menu (unchanged in R2)
+## /menu (R3, 15 Dec 2026)
 
-| Slot | File | Source | Plan |
-|---|---|---|---|
-| Banner | `src/assets/images/hero-poulet-desktop.jpg` | chezchiro.com « Poulet bicyclette braisé Complet » photo (real; replaces the October AI banner) | Replace in the /menu round |
-| Row thumbnails | `src/assets/images/menu/*.jpg` | chezchiro.com menu photos, 297–480 px | Too small for large cards; reshoot |
+The category lists are **text only** (name, description, price, « + »): no row thumbnails, so no list mixes rows with and without a photo. Photos appear in one place, the signature row « Les signatures de la maison » at the top of the page: six cards, each photo used once on /menu, the same files as the homepage's « La cuisine » where they exist (two of them with their loop, played on hover or when the card is centred on a phone). Every photo was checked against the dish name.
+
+| Card (dish on /menu) | File | Source | Check | Size, quality | Prio | Plan |
+|---|---|---|---|---|---|---|
+| Sauce gombo fretri gboman | `public/media/photos/gombo-akassa.jpg` + `clips/gombo.mp4` | TikTok frame and clip (as on the homepage) | Gombo with akassa: matches | 720 × 1280, sharp | 1 | Keep; a plated shot in the room would be better |
+| Igname pilée | `photos/sauce-igname-pilee.jpg` + `clips/igname-pilee.mp4` | TikTok frame and clip | Igname pilée with its sauce: matches | 720 × 1280 | 1 | Keep |
+| Télibo avec sauce mouton | `photos/sauce-mouton-akassa.jpg` | TikTok frame | Sauce mouton with its pâte (the dish comes with télibo or akassa): matches | 720 × 1280 | 1 | Keep |
+| Riz gras avec cassoulet | `photos/riz-gras-ailerons.jpg` (no loop: `riz-rouge.mp4` only shows rice cooking in a pot) | TikTok frame | Riz au gras, a bowl of cassoulet (beans and meat) and braised ailerons: this is the cassoulet dish. **The homepage card (validated, unchanged) labels the same photo « Riz au gras »**: to align next round | 720 × 1280 | 1 | Keep; rename the homepage card |
+| Poulet bicyclette braisé, complet | `src/assets/images/poulet-bicyclette-detail.jpg` | chezchiro.com menu photo (`IMG_20221123_105350_519.jpg`, 2976 × 3968, no watermark) | Whole braised chicken with tomato, onion, green chili: matches | 1200 × 1200, sharp | 1 | Keep |
+| Attiéké | `src/assets/images/attieke-poisson-aloco.jpg` | TikTok 7634944240405056786 (« Food Challenge Chez Chiro Partie 1 ») at 1.0 s | Attiéké, aloco, braised fish, crudités, recognised by eye: **to confirm** | 720 × 720, a hand holds the plate | 1 | Confirm the dish; a clean plated shot |
+
+**Removed from /menu in R3** (files deleted from `src/assets/images/`, still in git history):
+
+| File | Was shown for | Why removed |
+|---|---|---|
+| `menu/yaourt.jpg` | Yaourt | Bottle on fake grass: a packaging shot, not a dish |
+| `menu/degue-couscous.jpg` | Dèguè couscous | Same bottles-on-grass shoot, and the same picture as the yoghurt |
+| `menu/jus-bissap.jpg`, `jus-gingembre.jpg`, `jus-tamarin.jpg`, `jus-ananas.jpg` | The four juices | Bottles on fake grass: packaging shots |
+| `menu/assrokouin.jpg` | Sauce assrokouin bien garnie | A strange orange dome; the dish can't be read |
+| `menu/tapioriz.jpg` (and `tapioriz-au-lait.jpg`, the same close-up) | Tapioriz au lait | Blurry close-up |
+| `menu/telibo.jpg` | Télibo | Shows a leaf sauce, while the dish comes with sauce graine or arachide: another dish |
+| `menu/telibo-sauce-mouton.jpg` | Télibo avec sauce mouton | Messy, unclear close-up (the homepage photo of this dish is used instead) |
+| `menu/chawarma-standard.jpg` | Both chawarmas | 297 px and soft, and one picture for two dishes |
+| `menu/gbota-royal.jpg` | Sauce gbota royal | 307 px, too small to be sharp |
+| `menu/riz-au-gras.jpg` | Riz au gras | 381 px, too small |
+| `menu/cassoulet.jpg` | Cassoulet avec pain ou gari | Looks like a European stock picture, not their plate |
+| `menu/entree-resistant.jpg` | Entrée + résistant | Shows only the hors-d'œuvre half of the dish |
+| `menu/pack-banger.jpg` | Pack Banger | A partial view of the pack |
+| `menu/hors-doeuvre.jpg`, `menu/riz-petit-pois.jpg`, `riz-petit-pois-crop.jpg` | — | Dishes no longer on the online menu |
+| `menu/frites-aloco.jpg`, `menu/poulet-bicyclette.jpg`, `menu/attieke.jpg` | Row thumbnails | The lists are text only now (the poulet and the attiéké keep their better photo in the signature row) |
+| `hero-poulet-desktop.jpg`, `hero-poulet-mobile.jpg` | The October /menu cover banner | The cover is replaced by the dark « La carte » band |
+
+Image slots to upgrade on /menu: a sharp plated photo of **Sauce gbota royal**, **Chawarma du chef**, **Pack Banger** and **Spécial Pack**, **Tapioriz au lait**, and the **juices poured in a glass** (not bottles), taken in the room; any of them could join the signature row.
 
 ## What is missing (ask the owner, or plan a shoot)
 
@@ -44,5 +74,5 @@ Prepared but not placed (kept for /menu and the next round): `gombo-marmite.jpg`
 2. **The rooftop** on an ordinary evening (the only clip is the Banquet royal set-up at dusk).
 3. **The étage** seen from inside, and confirmation that the lit floor in `etage-nuit` is the étage.
 4. **A landscape hero**: a slow, steady shot of the façade or the room at night (all their video is vertical, 720 px on TikTok).
-5. **Plated dishes** photographed on a table in the room (gombo, igname pilée, télibo sauce mouton, riz au gras, poulet bicyclette, the grills of the dine-in carte).
+5. **Plated dishes** photographed on a table in the room (gombo, igname pilée, télibo sauce mouton, riz au gras and riz gras avec cassoulet, poulet bicyclette, gbota royal, chawarma du chef, the packs, tapioriz, the juices in a glass, the grills of the dine-in carte).
 6. **Consent** for recognisable faces (hostesses, guests, artists) in the opening photos and videos, first of all the 14 guests of « Ils sont passés chez Chiro ».

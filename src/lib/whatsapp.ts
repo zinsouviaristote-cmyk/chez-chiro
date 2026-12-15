@@ -1,5 +1,4 @@
 import { PHONES } from "./site";
-import { formatFcfa } from "./utils";
 
 function wa(number: string, text: string) {
   return `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
@@ -134,24 +133,11 @@ export function areaQuestionLink(area?: string) {
   );
 }
 
-/** Order message with the dish name (and its "à partir de" price) prefilled. */
-export function dishOrderLink(name: string, fromPrice?: number, single = false) {
-  const price =
-    fromPrice === undefined
-      ? ""
-      : single
-        ? ` (${formatFcfa(fromPrice)})`
-        : ` (à partir de ${formatFcfa(fromPrice)})`;
+/** « Besoin d'un conseil pour choisir ? » (/menu): ask the team. */
+export function adviceLink() {
   return wa(
     PHONES.whatsapp.e164,
-    [
-      "Bonjour Chez Chiro 👋",
-      `Je voudrais commander : ${name}${price}.`,
-      "",
-      "Mon choix / accompagnement : ",
-      "Quantité : ",
-      "Mon quartier : ",
-    ].join("\n"),
+    ["Bonjour Chez Chiro 👋", "J'aimerais un conseil pour choisir sur la carte.", "", "Ce qui me fait envie : ", "Pour combien de personnes : "].join("\n"),
   );
 }
 

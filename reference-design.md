@@ -1,4 +1,4 @@
-# Chez Chiro — Design system (R2, 15 Dec 2026; R1, 14 Dec 2026)
+# Chez Chiro — Design system (R3 /menu and R2, 15 Dec 2026; R1, 14 Dec 2026)
 
 > « Du virtuel au réel » : the restaurant that two million people watched on their phones now has a room. The site carries that move from the vertical phone screen to the real place, night and day, dark bands and white rooms.
 
@@ -167,3 +167,18 @@ Button height 52px (44px for small controls), inputs 52px with 16px text.
 7. The app stays at the repo root (Vercel's Root Directory is empty: checked on the live project, 14 Dec 2026).
 8. R2: orange becomes a surface in three places, with near-black text; it stays the only accent.
 9. R2: the kept sections render exactly as in R1 (pixel comparison in `screenshots/r2/avant` / `apres`); shared code was changed only where it leaves them identical.
+
+## 9. /menu in the R2 system (R3, 15 Dec 2026)
+
+A functional page: the R2 tokens, type and components, fewer effects than the homepage, the same header and footer.
+
+- **R3 header lock-up (both pages):** the white emblem cut from the logo (40 / 44px tall) beside « Chez Chiro » set in Instrument Sans 600 (20 / 22px, −0.025em), so the name reads at 390px and 1440px; the same row in the mobile panel. The full logo stays in the footer.
+- **Top band** (night, under the header, no cover photo): the H1 « La carte » (rising out of its mask on load), one line « Les prix de la carte en ligne. La carte complète vous attend aussi au restaurant. », the search as a 52px pill field on night (beside the title from 1024px), then under a hairline the three ways with orange line icons (Sur place à Calavi Tankpè · À emporter · Livraison à partir de 500 FCFA), the hours in mono and « Paiement à la livraison ».
+- **Sticky category bar** (white, under the header, a hairline): a 44px search circle (opening a full-width field in place of the tabs), the six categories as 44px pill tabs (short labels on phones and tablets, full names from 1280px), the current one an orange pill with a near-black label that slides to the next category with the scroll (a clipped orange copy of the row, 340ms), a 20px fade at the end of the scrolling row; at the end, once a dish is added, the anthracite order button (a 44px circle with an orange count badge on phones, « Ma commande » + count from 768px) whose count pops once per addition.
+- **« Les signatures de la maison »**: the homepage's dish row and card (4:5 media at 10px, H3, one line, the price; the two-tone title rising line by line; round arrows from 1024px), six dishes with a real photo of that exact dish, each card linking to its row and carrying its own « + »; hover (pointer) or the card centred in the row (touch) zooms the photo and plays its loop.
+- **Categories**: one section header per category (the two-tone title, the lead under it, as `.sh`), then a ruled list (hairlines, two columns from 1024px; douceurs and juices as a compact list, two columns from 640px): name (+ a smaller second part), one short description, the price in anthracite tabular figures (« à partir de » small before it, an outlined « N formats » tag), a 44px outlined « + » that fills orange on hover and grows into a pill stepper (« − N + ») once the dish is in the order, « × N dans la commande » in #B3411A under the price. A row tints mist on hover and on press.
+- **Chooser** (a dish with options or several prices): a bottom sheet on phones, a centred 34rem dialog from 768px, 24px corners; option groups as mist pill chips (anthracite when chosen, the extra's minimum price beside it), « Le prix du plat » as outlined pills (anthracite when chosen, the prices below an option's minimum disabled), a quantity stepper, the orange « Ajouter · X FCFA » pinned.
+- **Order panel**: a 30rem side panel from the right with a 24px left radius (desktop), a full-height sheet on phones; the lines with small steppers, « Vider la commande » (with « Annuler »), the required « Comment ? » segmented control (Sur place / À emporter / Livraison, sliding anthracite thumb, no thumb until chosen), each mode's fields (arrival time and people / pick-up time / « Votre quartier » with the zone search, standard or premium fee, « frais à confirmer » for an unlisted area), « Précisions », and the foot pinned: delivery line, « Total indicatif à partir de X FCFA », the orange WhatsApp send.
+- **Closing band** on orange: « Besoin d'un conseil / pour choisir ? » (near-black and white two-tone), one line, a near-black « Demander conseil » pill to WhatsApp.
+- **Motion** (light): the R2 reveals and title masks, the bar's sliding pill, the « + » → stepper growth and the count roll, the panel and sheets sliding in (≈340ms) and out (220ms), the mode fields fading in 12px; on phones the signature card centred in its row takes the hover state; everything still under reduced motion.
+

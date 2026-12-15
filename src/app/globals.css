@@ -425,52 +425,6 @@
   animation: panel-in 0.4s var(--ease-out-soft) both;
 }
 
-/* Safe area for the /menu order bar */
-.pb-safe {
-  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
-}
-
-/* Phones: room under the footer while the "Votre commande" bar is shown. */
-@media (max-width: 767.98px) {
-  body:has([data-order-bar]) footer {
-    padding-bottom: 6rem;
-  }
-}
-
-/* Order drawer (/menu): bottom sheet on phones, side panel from md. */
-@keyframes sheet-up {
-  from {
-    transform: translate3d(0, 100%, 0);
-  }
-}
-@keyframes sheet-left {
-  from {
-    transform: translate3d(100%, 0, 0);
-  }
-}
-@keyframes backdrop-in {
-  from {
-    opacity: 0;
-  }
-}
-.order-sheet[open] {
-  animation: sheet-up 0.35s var(--ease-out-soft);
-}
-.order-sheet[open]::backdrop {
-  animation: backdrop-in 0.35s ease;
-}
-@media (min-width: 768px) {
-  .order-sheet[open] {
-    animation-name: sheet-left;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .order-sheet[open],
-  .order-sheet[open]::backdrop {
-    animation: none;
-  }
-}
-
 /* ───────────────────────── R1 shared components ───────────────────────── */
 
 /* Mono fact label: hours, levels, dates, view counts. Never an eyebrow. */
@@ -828,4 +782,32 @@ html[data-header="clear"] .site-header {
 }
 .nav-link[aria-current] {
   color: var(--color-orange-light);
+}
+
+/* R3 lock-up: their emblem (40 / 44px) + « Chez Chiro » in the site font,
+   white, 20 / 22px, so the name reads on phones and on desktop. */
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  color: #fff;
+}
+.brand-mark__emblem {
+  height: 2.5rem;
+  width: auto;
+}
+.brand-mark__name {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+}
+@media (min-width: 1024px) {
+  .brand-mark__emblem {
+    height: 2.75rem;
+  }
+  .brand-mark__name {
+    font-size: 1.375rem;
+  }
 }
